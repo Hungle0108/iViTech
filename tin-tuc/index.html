@@ -1,0 +1,31 @@
+---
+layout: default
+title: Tin tức & Hoạt động
+mo_ta: Tin tức, thông cáo và hoạt động mới nhất của Công ty Cổ phần Công nghệ iViTech.
+---
+{%- assign ds = site.tin_tuc | sort: "date" | reverse -%}
+<header class="nd-hero">
+  <div class="container">
+    <span class="eyebrow-pill">Tin tức</span>
+    <h1 class="nd-hero-title">Tin tức & hoạt động của iViTech</h1>
+    <p class="nd-hero-desc">Cập nhật dự án, sự kiện và câu chuyện chuyển đổi số từ cơ sở.</p>
+  </div>
+</header>
+<section class="nd-section">
+  <div class="container">
+    {%- assign danh_muc = ds | map: "danh_muc" | compact | uniq -%}
+    {%- if danh_muc.size > 1 %}
+    <div class="nd-filter" role="group" aria-label="Lọc theo danh mục" data-nd-filter=".nd-grid > .nd-card">
+      <button type="button" class="nd-chip active" data-value="">Tất cả</button>
+      {% for c in danh_muc %}<button type="button" class="nd-chip" data-value="{{ c | escape }}">{{ c }}</button>{% endfor %}
+    </div>
+    {%- endif %}
+    {%- if ds.size > 0 %}
+    <div class="nd-grid nd-grid--3">
+      {% for p in ds %}{% include the-tin-tuc.html item=p %}{% endfor %}
+    </div>
+    {%- else %}
+    <div class="nd-empty"><i class="far fa-newspaper" aria-hidden="true"></i><p>Chưa có tin tức nào. Vui lòng quay lại sau.</p></div>
+    {%- endif %}
+  </div>
+</section>

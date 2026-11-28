@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="nd-article">
+  <header class="nd-hero nd-hero--article">
+    <div class="container nd-narrow">
+      <nav class="nd-breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a> <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        <a href="du-an/">Dự án tiêu biểu</a>
+      </nav>
+      {% if page.linh_vuc %}<div class="nd-meta nd-meta--light"><span class="nd-badge">{{ page.linh_vuc }}</span></div>{% endif %}
+      <h1 class="nd-hero-title">{{ page.title }}</h1>
+    </div>
+  </header>
+  <div class="container nd-narrow nd-article-body">
+    <div class="case-grid nd-case-single">{% include the-du-an.html item=page chi_tiet=true %}</div>
+    {% if content != '' %}<div class="nd-prose" style="margin-top:32px;">{{ content }}</div>{% endif %}
+  </div>
+</article>

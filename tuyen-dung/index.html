@@ -1,0 +1,27 @@
+---
+layout: default
+title: Tuyển dụng
+mo_ta: Cơ hội nghề nghiệp tại iViTech — cùng xây dựng các giải pháp AI, chuyển đổi số và giáo dục công nghệ.
+---
+{%- assign tt = site.data.thong_tin -%}
+{%- assign ds = site.tuyen_dung | sort: "date" | reverse -%}
+<header class="nd-hero">
+  <div class="container">
+    <span class="eyebrow-pill">Tuyển dụng</span>
+    <h1 class="nd-hero-title">Cùng iViTech biến tri thức thành năng lực số</h1>
+    <p class="nd-hero-desc">Chúng tôi tìm kiếm những người đồng hành tâm huyết với chuyển đổi số, AI và giáo dục công nghệ.</p>
+  </div>
+</header>
+<section class="nd-section">
+  <div class="container nd-narrow-wide">
+    {%- if ds.size > 0 %}
+    <div class="nd-job-list" data-nd-jobs>
+      {% for j in ds %}{% include the-tuyen-dung.html item=j %}{% endfor %}
+    </div>
+    {%- endif %}
+    <div class="nd-empty" data-nd-jobs-empty {% if ds.size > 0 %}hidden{% endif %}>
+      <i class="fas fa-user-plus" aria-hidden="true"></i>
+      <p>Hiện chưa có vị trí đang mở. Bạn vẫn có thể gửi CV về <a href="mailto:{{ tt.email_tuyen_dung | default: tt.email }}">{{ tt.email_tuyen_dung | default: tt.email }}</a>, chúng tôi sẽ liên hệ khi có vị trí phù hợp.</p>
+    </div>
+  </div>
+</section>

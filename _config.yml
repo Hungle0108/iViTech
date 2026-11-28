@@ -1,0 +1,48 @@
+# Cấu hình Jekyll cho GitHub Pages (ivitech.vn)
+# Nội dung tin tức / tuyển dụng / dự án được quản trị tại /admin (Decap CMS)
+title: iViTech
+description: Công ty Cổ phần Công nghệ iViTech — Hệ sinh thái AI, chuyển đổi số và giáo dục công nghệ
+url: https://ivitech.vn
+baseurl: ""
+lang: vi
+timezone: Asia/Ho_Chi_Minh
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+collections:
+  tin_tuc:
+    output: true
+    permalink: /tin-tuc/:title/
+  tuyen_dung:
+    output: true
+    permalink: /tuyen-dung/:title/
+  du_an:
+    output: true
+    permalink: /du-an/:title/
+
+defaults:
+  - scope: { path: "", type: tin_tuc }
+    values: { layout: bai-viet }
+  - scope: { path: "", type: tuyen_dung }
+    values: { layout: tuyen-dung }
+  - scope: { path: "", type: du_an }
+    values: { layout: du-an }
+
+exclude:
+  - README.md
+  - CHANGELOG.md
+  - MOTION.md
+  - ILLUSTRATIONS.md
+  - CLAUDE.md
+  - HUONG-DAN-QUAN-TRI.md
+  - tools/
+  - partials/
+  - package.json
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - node_modules/
+

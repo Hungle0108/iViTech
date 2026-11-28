@@ -2,11 +2,11 @@
 
 ## Tổng quan
 - Website landing page của **Công ty Cổ phần Công nghệ iViTech**, tên miền **ivitech.vn** (file `CNAME`), deploy bằng **GitHub Pages** (bản xem trước: `hungle0108.github.io/iViTech`).
-- Site **tĩnh thuần**: HTML + CSS + JS vanilla, không framework, không bước build/bundle. Toàn bộ nội dung bằng **tiếng Việt**, khi viết nội dung giữ đúng tiếng Việt có dấu, UTF-8.
+- Site tĩnh HTML + CSS + JS vanilla, **build bằng Jekyll 3.10 do GitHub Pages tự chạy** (từ nhánh `main`). Trang quản trị nội dung ở `/admin` dùng Decap CMS + DecapBridge (xem mục "Trang quản trị"). Toàn bộ nội dung bằng **tiếng Việt**, khi viết nội dung giữ đúng tiếng Việt có dấu, UTF-8.
 - Định vị: hệ sinh thái AI, chuyển đổi số và giáo dục công nghệ cho 3 nhóm khách hàng: **cơ quan nhà nước / phường xã**, **doanh nghiệp**, **trường học**.
 - Thông điệp: "Kiến tạo năng lực số từ tri thức và công nghệ". Nguyên tắc AI: "Đúng nguồn • Đúng quyền • Có kiểm chứng".
 
-## Thông tin liên hệ hiện hành (nguồn: `partials/footer.html`)
+## Thông tin liên hệ hiện hành (nguồn: `_data/thong_tin.yml`, sửa được trong /admin)
 - Hotline/Zalo: **0936 946 956** (`tel:0936946956`, `https://zalo.me/0936946956`). Số cũ 0989 318 789 trong CHANGELOG đã bỏ.
 - Email: contact@ivitech.vn
 - Trụ sở: Lầu 2, toà nhà Kasati, 270A Lý Thường Kiệt, Phường Diên Hồng, TP.HCM
@@ -41,13 +41,30 @@
 - `assets/video/*.mp4`: video tự host (Phú Lâm, Smart iVier, Smart iVier V5).
 - `assets/img/generated/`: ảnh WebP 640/1024/1600 gắn qua `<img data-img="<id>">`.
 - `brand/`: logo, favicon, ảnh hero.
-- `partials/header.html`, `partials/footer.html`: header/footer dùng chung.
+- `partials/header.html`, `partials/footer.html`: header/footer dùng chung (footer có Liquid).
 
 ## Quy trình làm việc quan trọng
 - **Header/Footer**: chỉ sửa trong `partials/`, rồi chạy `python tools/build_partials.py` để đồng bộ vào mọi trang (thay nội dung giữa `<!-- @include header -->…<!-- /@include header -->` và tương tự với footer). Danh sách trang nằm ở `TARGET_PAGES` trong script. Khi thêm trang mới thì thêm vào đó. Các trang pháp lý không dùng partial.
 - **Motion Kit**: sau khi sửa `motion.css`/`motion.js` thì chạy `python tools/apply_motion.py install --bump` để tăng `?v=` (chống cache GitHub Pages). Kiểm tra bằng `python tools/apply_motion.py status`.
 - **Ảnh**: manifest ở `tools/image_manifest*.json`, lock ở `image_manifest.lock.json`. Có thể tạo ảnh bằng `tools/generate_images.py` (Gemini API, hoặc `prompts` → `import-dir` → `inject`) hoặc vẽ minh họa offline bằng `tools/render_illustrations.py`. Xem `ILLUSTRATIONS.md`, `MOTION.md`. Không commit `tools/_image_sources/`, `tools/_incoming/`, `tools/_preview/`.
-- **Chạy local**: `npm run dev` (npx serve) hoặc `python -m http.server 8080`. Luôn dùng HTTP server, không mở `file://`, vì YouTube embed sẽ lỗi.
+- **Chạy local**: `bundle install` rồi `bundle exec jekyll serve` (http://localhost:4000). `npx serve` hay `python -m http.server` sẽ không xử lý Liquid. Nếu Jekyll báo lỗi "Invalid US-ASCII" thì đặt `LC_ALL=C.UTF-8`.
+
+## Trang quản trị (Decap CMS) — thêm 11/2026
+- Người dùng: nhân viên HR/Marketing, đăng nhập email/mật khẩu qua **DecapBridge** (`backend: git-gateway`). Mỗi lần đăng bài là một commit vào `main`, GitHub Pages build lại sau 1–2 phút. HR đăng thẳng, không có bước duyệt.
+- `admin/index.html` nạp `decap-cms@3.17.3` từ unpkg, giao diện tiếng Việt (`locale: vi`). `admin/config.yml` chứa `identity_url` với `<SITE_ID>`: **chưa điền**, phải lấy từ DecapBridge.
+- Collections (định nghĩa trong `_config.yml`, file Markdown + front matter):
+  - `_tin_tuc/` → `/tin-tuc/<slug>/`, layout `bai-viet`. Trường: title, date, danh_muc, anh_bia, tom_tat, tac_gia, published.
+  - `_tuyen_dung/` → `/tuyen-dung/<slug>/`, layout `tuyen-dung` (có JSON-LD `JobPosting`). Trường: phong_ban, dia_diem, hinh_thuc, so_luong, muc_luong, han_nop, trang_thai (Đang tuyển/Đã đóng), email_nhan_cv. Ứng viên gửi CV qua email/Zalo, **không có form upload**.
+  - `_du_an/` → `/du-an/<slug>/`, layout `du-an`. 3 case study cũ của trang chủ đã chuyển vào đây. `hien_trang_chu` + `thu_tu` quyết định 3 thẻ trên trang chủ.
+  - File tên `YYYY-MM-DD-slug.md`: Jekyll bỏ phần ngày khi tạo URL.
+- `_data/thong_tin.yml` (liên hệ, dùng trong `partials/footer.html` và trang tuyển dụng), `_data/doi_ngu.yml` (ban lãnh đạo `#team`), `_data/doi_tac.yml` (trust strip).
+- Trang danh sách: `tin-tuc/index.html`, `tuyen-dung/index.html`, `du-an/index.html`. Trang chủ có section `#tin-tuc` (chỉ hiện khi có bài).
+- Thẻ dùng chung ở `_includes/` (`the-tin-tuc`, `the-tuyen-dung`, `the-du-an`, `anh`: tự tạo srcset cho ảnh `-1024.webp`).
+- CSS/JS riêng: `css/noi-dung.css` (tiền tố class `nd-`), `js/noi-dung.js` (lọc danh mục; đánh dấu tin hết hạn phía client vì site không build lại mỗi ngày).
+- `_layouts/default.html` dùng `<base href="/">` và có trong `TARGET_PAGES` của `build_partials.py`.
+- **Mọi trang trong `TARGET_PAGES` đều có front matter `---`** vì partial footer dùng Liquid (`{{ tt.hotline }}`…). Trang mới dùng partial cũng phải có front matter. Không viết `{{`/`{%` thô trong HTML/JS của các trang này.
+- Menu: "Tin tức", "Tuyển dụng" nằm ở topbar trên desktop. Trong `.nav-links` chúng có class `nav-item--mobile` nên chỉ hiện ở mobile (≤768px). Trang sản phẩm có `<style>` inline ghi đè `.nav-item`, nên rule CSS phải đủ cụ thể.
+- Hướng dẫn cho người dùng: `HUONG-DAN-QUAN-TRI.md`.
 
 ## Lưu ý & nợ kỹ thuật
 - **Form liên hệ đang là mock**: `js/main.js` khai báo `FORM_ENDPOINT = 'https://api.ivitech.vn/v1/contact'` nhưng chỉ `setTimeout` 800ms rồi báo thành công. Chưa gửi dữ liệu thật.
@@ -61,6 +78,7 @@
 
 ## Tài liệu trong repo
 - `README.md`: tổng quan UI/UX, cách chạy.
+- `HUONG-DAN-QUAN-TRI.md`: thiết lập DecapBridge và hướng dẫn HR đăng bài.
 - `CHANGELOG.md`: nhật ký nâng cấp P0/P1/P2 và danh sách TODO bàn giao.
 - `MOTION.md`: hướng dẫn Motion Kit, vị trí ảnh, checklist nghiệm thu.
 - `ILLUSTRATIONS.md`: vẽ minh họa thay ảnh placeholder.

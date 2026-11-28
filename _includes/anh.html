@@ -1,0 +1,7 @@
+{%- comment -%} Ảnh có srcset tự động nếu là ảnh WebP đã tạo sẵn (-1024.webp) {%- endcomment -%}
+{%- assign src = include.src -%}
+{%- if src contains '-1024.webp' -%}
+<img class="media__img" src="{{ src }}" alt="{{ include.alt | escape }}" width="1024" height="683" loading="lazy" decoding="async" srcset="{{ src | replace: '-1024.webp', '-640.webp' }} 640w, {{ src }} 1024w, {{ src | replace: '-1024.webp', '-1600.webp' }} 1600w" sizes="{{ include.sizes | default: '(min-width: 1024px) 33vw, 100vw' }}">
+{%- else -%}
+<img class="media__img" src="{{ src }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+{%- endif -%}

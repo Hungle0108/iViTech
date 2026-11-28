@@ -60,6 +60,13 @@ ivitech-modern/
 
 ## 🚀 Cách Chạy Và Trải Nghiệm Website
 
+> 🆕 **Từ khi có trang quản trị (/admin):** website được build bằng **Jekyll** (GitHub Pages tự build). Các trang có dòng `---` ở đầu dùng dữ liệu từ `_data/`, `_tin_tuc/`, `_tuyen_dung/`, `_du_an/`. Mở bằng `npx serve` hay `python -m http.server` sẽ thấy cú pháp `{{ ... }}` chưa được xử lý. Để xem đúng, chạy:
+> ```bash
+> bundle install          # lần đầu, cần Ruby
+> bundle exec jekyll serve
+> ```
+> Rồi mở http://localhost:4000. Hướng dẫn quản trị nội dung: xem `HUONG-DAN-QUAN-TRI.md`.
+
 > ⚠️ **LƯU Ý QUAN TRỌNG VỀ VIDEO YOUTUBE:**
 > Để các video YouTube nhúng trực tiếp phát ổn định và không gặp lỗi bảo mật của YouTube (*"Error 153 – Video player configuration error"* vốn do trình duyệt chặn gửi Referer header khi mở qua giao thức `file://`), **hãy luôn xem trang web qua Local HTTP Server (`http://localhost:<port>`) thay vì mở file trực tiếp.**
 

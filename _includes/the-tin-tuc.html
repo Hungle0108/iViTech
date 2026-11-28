@@ -1,0 +1,15 @@
+{%- assign p = include.item -%}
+<article class="nd-card" data-danh-muc="{{ p.danh_muc | escape }}">
+  <a href="{{ p.url }}" class="nd-card-media" tabindex="-1" aria-hidden="true">
+    {%- if p.anh_bia %}{% include anh.html src=p.anh_bia alt=p.title %}{% else %}<span class="nd-card-media-empty"><i class="fas fa-newspaper"></i></span>{% endif -%}
+  </a>
+  <div class="nd-card-body">
+    <div class="nd-meta">
+      {% if p.danh_muc %}<span class="nd-badge">{{ p.danh_muc }}</span>{% endif %}
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d/%m/%Y" }}</time>
+    </div>
+    <h3 class="nd-card-title"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+    {% if p.tom_tat %}<p class="nd-card-desc">{{ p.tom_tat }}</p>{% endif %}
+    <a href="{{ p.url }}" class="nd-link-more">Đọc tiếp <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+</article>

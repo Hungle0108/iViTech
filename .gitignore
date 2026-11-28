@@ -11,3 +11,11 @@ __pycache__/
 Thumbs.db
 tools/_incoming/
 tools/_preview/
+
+# Jekyll
+_site/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+.bundle/
+Gemfile.lock

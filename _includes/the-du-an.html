@@ -1,0 +1,53 @@
+{%- assign d = include.item -%}
+<div class="case-card">
+  {%- if d.anh %}
+  <figure class="media media--3x2">{% include anh.html src=d.anh alt=d.anh_alt %}{% if d.anh_minh_hoa %}<span class="media__tag">Ảnh minh họa</span>{% endif %}</figure>
+  {%- endif %}
+  <div>
+    {% if d.linh_vuc %}<span class="case-sector-badge">{{ d.linh_vuc }}</span>{% endif %}
+    <h3 class="case-title">{{ d.title }}</h3>
+    {% if d.boi_canh %}<div class="case-block-label">Bối cảnh:</div>
+    <p>{{ d.boi_canh }}</p>{% endif %}
+    {% if d.giai_phap %}<div class="case-block-label">Giải pháp iViTech:</div>
+    <p>{{ d.giai_phap }}</p>{% endif %}
+    {% if d.ket_qua %}<div class="case-result-badge">
+      <strong><i class="fas fa-chart-line"></i> Kết quả bước đầu:</strong>
+      <span>{{ d.ket_qua }}</span>
+    </div>{% endif %}
+    {%- if d.video_mp4 or d.video_youtube %}
+    <div style="margin-top: 14px;">
+      {%- if d.video_mp4 %}
+      <div class="video-inline-player" style="border-radius: 10px; overflow: hidden; background: #000c1e; position: relative; aspect-ratio: 16/9;">
+        <video controls playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+          <source src="{{ d.video_mp4 }}" type="video/mp4">
+          Trình duyệt không hỗ trợ phát thẻ video HTML5.
+        </video>
+      </div>
+      {%- else %}
+      <div class="video-inline-player" style="border-radius: 10px;">
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ d.video_youtube }}?rel=0" title="{{ d.video_tieu_de | default: d.title | escape }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+      </div>
+      {%- endif %}
+      {% if d.video_tieu_de %}<div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; display: flex; align-items: center; gap: 6px;">
+        <i class="fas fa-play-circle text-blue"></i> <span>{{ d.video_tieu_de }}</span>
+      </div>{% endif %}
+    </div>
+    {%- endif %}
+    {%- if d.link_bai_viet %}
+    <div style="margin-top: 10px;">
+      <a href="{{ d.link_bai_viet }}" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center; font-size: 0.82rem; border-color: #bfdbfe; background: #eff6ff; color: var(--primary-blue);" data-cta="case-read">
+        <i class="fas fa-newspaper" aria-hidden="true"></i> {{ d.link_bai_viet_nhan | default: 'Xem chi tiết →' }}
+      </a>
+    </div>
+    {%- elsif include.chi_tiet != true and d.content and d.content != "" %}
+    <div style="margin-top: 10px;"><a href="{{ d.url }}" class="nd-link-more" data-cta="case-detail">Xem chi tiết dự án <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+    {%- endif %}
+  </div>
+  {%- if d.trich_dan %}
+  <div class="case-quote">
+    <span class="case-quote-tag" style="display:block;font-size:0.75rem;font-weight:700;color:var(--primary-blue);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em;">Phản hồi từ dự án:</span>
+    {{ d.trich_dan }}
+    {% if d.nguoi_trich_dan %}<span class="case-author">— {{ d.nguoi_trich_dan }}</span>{% endif %}
+  </div>
+  {%- endif %}
+</div>

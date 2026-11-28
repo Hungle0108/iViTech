@@ -1,0 +1,20 @@
+---
+layout: default
+title: Dự án tiêu biểu
+mo_ta: Các dự án chuyển đổi số tiêu biểu iViTech đã triển khai cho cơ quan nhà nước, doanh nghiệp và trường học.
+---
+{%- assign ds = site.du_an | sort: "thu_tu" -%}
+<header class="nd-hero">
+  <div class="container">
+    <span class="eyebrow-pill">Kết quả thực tế</span>
+    <h1 class="nd-hero-title">Dự án tiêu biểu</h1>
+    <p class="nd-hero-desc">Giá trị thực tế iViTech mang lại cho cơ quan, doanh nghiệp và nhà trường.</p>
+  </div>
+</header>
+<section class="nd-section case-studies-section" style="padding-top:0;">
+  <div class="container">
+    <div class="case-grid">
+      {% for d in ds %}{% include the-du-an.html item=d %}{% endfor %}
+    </div>
+  </div>
+</section>

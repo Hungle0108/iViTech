@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{%- assign tt = site.data.thong_tin -%}
+{%- assign email_nhan = page.email_nhan_cv | default: tt.email_tuyen_dung | default: tt.email -%}
+<article class="nd-article">
+  <header class="nd-hero nd-hero--article">
+    <div class="container nd-narrow">
+      <nav class="nd-breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a> <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        <a href="tuyen-dung/">Tuyển dụng</a>
+      </nav>
+      <div class="nd-meta nd-meta--light">
+        {% if page.phong_ban %}<span class="nd-badge">{{ page.phong_ban }}</span>{% endif %}
+        <span class="nd-job-status" data-han-nop="{{ page.han_nop | date: '%Y-%m-%d' }}" data-trang-thai="{{ page.trang_thai }}">{{ page.trang_thai | default: 'Đang tuyển' }}</span>
+      </div>
+      <h1 class="nd-hero-title">{{ page.title }}</h1>
+      {% if page.tom_tat %}<p class="nd-hero-desc">{{ page.tom_tat }}</p>{% endif %}
+    </div>
+  </header>
+
+  <div class="container nd-narrow nd-job-layout">
+    <div class="nd-prose">
+      {{ content }}
+
+      <h2>Cách ứng tuyển</h2>
+      <p>Gửi CV (PDF hoặc Word) về email <a href="mailto:{{ email_nhan }}?subject={{ 'Ứng tuyển: ' | append: page.title | uri_escape }}">{{ email_nhan }}</a> với tiêu đề <strong>"Ứng tuyển: {{ page.title }}"</strong>, hoặc nhắn Zalo <a href="https://zalo.me/{{ tt.zalo }}" target="_blank" rel="noopener noreferrer">{{ tt.hotline }}</a>.</p>
+      <p class="nd-note">Thông tin ứng viên chỉ được dùng cho mục đích tuyển dụng, theo <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a> của iViTech.</p>
+    </div>
+
+    <aside class="nd-job-side" aria-label="Thông tin vị trí">
+      <ul class="nd-job-facts nd-job-facts--col">
+        {% if page.dia_diem %}<li><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span><small>Địa điểm</small>{{ page.dia_diem }}</span></li>{% endif %}
+        {% if page.hinh_thuc %}<li><i class="fas fa-briefcase" aria-hidden="true"></i><span><small>Hình thức</small>{{ page.hinh_thuc }}</span></li>{% endif %}
+        {% if page.so_luong %}<li><i class="fas fa-users" aria-hidden="true"></i><span><small>Số lượng</small>{{ page.so_luong }}</span></li>{% endif %}
+        {% if page.muc_luong %}<li><i class="fas fa-money-bill-wave" aria-hidden="true"></i><span><small>Mức lương</small>{{ page.muc_luong }}</span></li>{% endif %}
+        {% if page.han_nop %}<li><i class="fas fa-calendar-alt" aria-hidden="true"></i><span><small>Hạn nộp hồ sơ</small>{{ page.han_nop | date: "%d/%m/%Y" }}</span></li>{% endif %}
+      </ul>
+      <a class="btn btn-primary nd-apply-btn" href="mailto:{{ email_nhan }}?subject={{ 'Ứng tuyển: ' | append: page.title | uri_escape }}" data-cta="job-apply-email"><i class="fas fa-paper-plane" aria-hidden="true"></i> Gửi CV qua email</a>
+      <a class="btn btn-secondary nd-apply-btn" href="https://zalo.me/{{ tt.zalo }}" target="_blank" rel="noopener noreferrer" data-cta="job-apply-zalo"><i class="fas fa-comment-dots" aria-hidden="true"></i> Nhắn Zalo</a>
+    </aside>
+  </div>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "JobPosting",
+  "title": {{ page.title | jsonify }},
+  "description": {{ content | jsonify }},
+  "datePosted": "{{ page.date | date: '%Y-%m-%d' }}",
+  {% if page.han_nop %}"validThrough": "{{ page.han_nop | date: '%Y-%m-%d' }}T23:59:59+07:00",{% endif %}
+  "employmentType": {% if page.hinh_thuc == 'Bán thời gian' %}"PART_TIME"{% elsif page.hinh_thuc == 'Thực tập' %}"INTERN"{% elsif page.hinh_thuc == 'Hợp đồng / Tự do' %}"CONTRACTOR"{% else %}"FULL_TIME"{% endif %},
+  "hiringOrganization": { "@type": "Organization", "name": {{ tt.ten_cong_ty | jsonify }}, "sameAs": "{{ site.url }}", "logo": "{{ site.url }}/brand/ivitech-primary.png" },
+  "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "streetAddress": {{ page.dia_diem | default: tt.dia_chi | jsonify }}, "addressCountry": "VN" } }
+}
+</script>

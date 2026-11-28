@@ -3150,3 +3150,10 @@ p {
   .capabilities-stepper > .cap-step-card:last-child > .media { aspect-ratio: 21 / 9; }
 }
 /* approach-cards:end */
+
+/* Tin tức / Tuyển dụng: link ở topbar (desktop), mục menu chỉ hiện trên mobile */
+.topbar-right { display: flex; align-items: center; gap: 18px; }
+.topbar-link { color: #cbd5e1; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.topbar-link i { color: var(--brand-green-light); }
+.topbar-link:hover { color: #ffffff; }
+@media (min-width: 769px) { .nav-links > .nav-item.nav-item--mobile { display: none; } }

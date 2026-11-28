@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<article class="nd-article">
+  <header class="nd-hero nd-hero--article">
+    <div class="container nd-narrow">
+      <nav class="nd-breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a> <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        <a href="tin-tuc/">Tin tức</a>
+      </nav>
+      <div class="nd-meta nd-meta--light">
+        {% if page.danh_muc %}<span class="nd-badge">{{ page.danh_muc }}</span>{% endif %}
+        <time datetime="{{ page.date | date_to_xmlschema }}"><i class="far fa-calendar" aria-hidden="true"></i> {{ page.date | date: "%d/%m/%Y" }}</time>
+        {% if page.tac_gia %}<span><i class="far fa-user" aria-hidden="true"></i> {{ page.tac_gia }}</span>{% endif %}
+      </div>
+      <h1 class="nd-hero-title">{{ page.title }}</h1>
+      {% if page.tom_tat %}<p class="nd-hero-desc">{{ page.tom_tat }}</p>{% endif %}
+    </div>
+  </header>
+
+  <div class="container nd-narrow nd-article-body">
+    {% if page.anh_bia %}<figure class="nd-cover">{% include anh.html src=page.anh_bia alt=page.title sizes="(min-width: 860px) 820px, 100vw" %}</figure>{% endif %}
+    <div class="nd-prose">
+      {{ content }}
+    </div>
+
+    {%- assign khac = site.tin_tuc | where_exp: "p", "p.url != page.url" | sort: "date" | reverse -%}
+    {%- if khac.size > 0 %}
+    <section class="nd-related" aria-labelledby="ndRelated">
+      <h2 id="ndRelated">Tin khác</h2>
+      <div class="nd-grid nd-grid--3">
+        {% for p in khac limit: 3 %}{% include the-tin-tuc.html item=p %}{% endfor %}
+      </div>
+    </section>
+    {%- endif %}
+  </div>
+</article>

@@ -60,6 +60,7 @@ TARGET_PAGES = [
     "smartivier.html",
     "profile/index.html",
     "smartivier/index.html",
+    "_layouts/default.html",  # layout Jekyll cho tin tức / tuyển dụng / dự án
 ]
 
 

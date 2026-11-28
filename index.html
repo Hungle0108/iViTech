@@ -1,3 +1,6 @@
+---
+# Trang chủ được Jekyll xử lý để lấy dữ liệu từ trang quản trị (/admin)
+---
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -40,6 +43,7 @@
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/noi-dung.css?v=1">
   <!-- motion-kit head -->
   <link rel="stylesheet" href="assets/css/motion.css?v=20">
   <script>(function(d){try{if(d.getAttribute('data-motion')==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion-ready');setTimeout(function(){if(!window.__ivMotion)d.classList.remove('motion-ready')},2500)}catch(e){}})(document.documentElement)</script>
@@ -123,6 +127,8 @@
       </div>
     </div>
     <div class="topbar-right">
+      <a href="tin-tuc/" class="topbar-link"><i class="far fa-newspaper" aria-hidden="true"></i> Tin tức</a>
+      <a href="tuyen-dung/" class="topbar-link"><i class="fas fa-user-plus" aria-hidden="true"></i> Tuyển dụng</a>
       <div class="lang-switch">
         <span class="active" title="Tiếng Việt">VIE</span>
       </div>
@@ -243,6 +249,8 @@
         <li class="nav-item" role="none"><a href="index.html#process" class="nav-link" role="menuitem">Quy trình</a></li>
         <li class="nav-item" role="none"><a href="index.html#about" class="nav-link" role="menuitem">Về iViTech</a></li>
         <li class="nav-item" role="none"><a href="index.html#faq" class="nav-link" role="menuitem">Hỏi đáp</a></li>
+        <li class="nav-item nav-item--mobile" role="none"><a href="tin-tuc/" class="nav-link" role="menuitem">Tin tức</a></li>
+        <li class="nav-item nav-item--mobile" role="none"><a href="tuyen-dung/" class="nav-link" role="menuitem">Tuyển dụng</a></li>
       </ul>
 
       <!-- Action Button -->
@@ -393,28 +401,18 @@
     <div class="container trust-strip-inner">
       <div class="trust-strip-label">
         <i class="fas fa-handshake text-blue" style="margin-right:6px;"></i>
-        Đồng hành chuyển đổi số cùng các cơ quan, tổ chức và cơ sở giáo dục
+        {{ site.data.doi_tac.tieu_de | default: "Đồng hành chuyển đổi số cùng các cơ quan, tổ chức và cơ sở giáo dục" }}
       </div>
 
       <!-- Partner / Customer Badges (Grayscale, hover color) -->
       <!-- TODO(content): Bổ sung logo khách hàng và đối tác chính thức sau khi được chấp thuận sử dụng thương hiệu -->
       <div class="trust-logos-grid">
+        {%- for dt in site.data.doi_tac.danh_sach %}
         <div class="trust-logo-card">
-          <i class="fas fa-landmark text-navy"></i>
-          <span>UBND Cấp cơ sở & Phường Xã</span>
+          {% if dt.logo %}<img src="{{ dt.logo }}" alt="{{ dt.ten | escape }}" style="max-height:36px;width:auto;">{% else %}<i class="fas {{ dt.icon | default: 'fa-handshake' }} {{ dt.mau | default: 'text-navy' }}"></i>{% endif %}
+          <span>{{ dt.ten }}</span>
         </div>
-        <div class="trust-logo-card">
-          <i class="fas fa-school text-green"></i>
-          <span>Hệ thống Trường Phổ thông K-12</span>
-        </div>
-        <div class="trust-logo-card">
-          <i class="fas fa-building text-blue"></i>
-          <span>Doanh nghiệp & Tập đoàn</span>
-        </div>
-        <div class="trust-logo-card">
-          <i class="fas fa-book-reader text-navy"></i>
-          <span>Trung tâm Đào tạo Kỹ năng số</span>
-        </div>
+        {%- endfor %}
       </div>
 
       <!-- TODO(iViTech): Bổ sung số liệu kết quả thực tế (số hồ sơ đã số hóa, số đơn vị, số học sinh) khi có số liệu chính thức -->
@@ -933,114 +931,48 @@
       </div>
 
       <div class="case-grid">
-        <!-- Case 1: Gov -->
-        <!-- TODO(content): Bổ sung số liệu thí điểm thực tế, tên cơ quan và trích dẫn người phụ trách đã được đồng ý -->
-        <div class="case-card">
-          <figure class="media media--3x2"><img data-img="home-case-public" class="media__img" alt="Ảnh minh họa: kho lưu trữ hồ sơ tại cơ quan hành chính cấp cơ sở" src="assets/img/generated/home-case-public-1024.webp" width="1024" height="683" loading="lazy" decoding="async" srcset="assets/img/generated/home-case-public-640.webp 640w, assets/img/generated/home-case-public-1024.webp 1024w, assets/img/generated/home-case-public-1600.webp 1600w" sizes="(min-width: 1024px) 33vw, 100vw"><span class="media__tag">Ảnh minh họa</span></figure>
-          <div>
-            <span class="case-sector-badge">Khu vực công</span>
-            <h3 class="case-title">Chuẩn hóa kho hồ sơ địa chính & ứng dụng trợ lý văn bản tại UBND cấp cơ sở</h3>
-            
-            <div class="case-block-label">Bối cảnh:</div>
-            <p>Hơn 12.000 tập hồ sơ lưu trữ qua nhiều thời kỳ bị phân tán, mất nhiều thời gian tra cứu xác nhận nguồn gốc đất khi công dân nộp hồ sơ.</p>
+        {%- assign du_an_tc = site.du_an | where: "hien_trang_chu", true | sort: "thu_tu" %}
+        {%- for d in du_an_tc limit: 3 %}
+        {% include the-du-an.html item=d %}
+        {%- endfor %}
+      </div>
+      {%- if site.du_an.size > 3 %}
+      <div style="text-align:center;margin-top:28px;"><a href="du-an/" class="btn btn-secondary" data-cta="case-all">Xem tất cả dự án <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+      {%- endif %}
+    </div>
+  </section>
 
-            <div class="case-block-label">Giải pháp iViTech:</div>
-            <p>Chỉnh lý chuẩn hóa, số hóa bóc tách OCR và triển khai Smart iVier hỗ trợ cán bộ địa chính tra cứu quy định và soạn thảo phiếu hẹn.</p>
-
-            <div class="case-result-badge">
-              <strong><i class="fas fa-chart-line"></i> Kết quả bước đầu:</strong>
-              <span>Thời gian tra cứu trích lục hồ sơ giảm rõ rệt; hỗ trợ chuẩn hóa thể thức văn bản theo Nghị định 30/2020/NĐ-CP. <!-- TODO(iViTech): Ghi rõ phạm vi đo lường và kết quả thí điểm cụ thể --></span>
-            </div>
-            <div style="margin-top: 14px;">
-              <div class="video-inline-player" style="border-radius: 10px; overflow: hidden; background: #000c1e; position: relative; aspect-ratio: 16/9;">
-                <video controls playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: contain; display: block;">
-                  <source src="assets/video/Chuyen_doi_so_Phu_Lam.mp4" type="video/mp4">
-                  Trình duyệt không hỗ trợ phát thẻ video HTML5.
-                </video>
-              </div>
-              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap;">
-                <span style="display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;"><i class="fas fa-play-circle text-blue"></i> <span>Video thực tế: Chuyển đổi số Phường Phú Lâm</span></span>
-                <span style="font-size: 0.68rem; font-weight: 700; color: #16a34a; background: #dcfce7; padding: 3px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;">Video thực tế</span>
-              </div>
-              <div style="margin-top: 10px;">
-                <a href="chuyen-doi-so-phu-lam.html" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center; font-size: 0.82rem; border-color: #bfdbfe; background: #eff6ff; color: var(--primary-blue);" data-cta="case-phulam-read">
-                  <i class="fas fa-newspaper" aria-hidden="true"></i> Xem toàn bộ bài viết & phóng sự Phường Phú Lâm →
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="case-quote">
-            <span class="case-quote-tag" style="display:block;font-size:0.75rem;font-weight:700;color:var(--primary-blue);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em;">Phản hồi từ dự án thí điểm:</span>
-            Việc có ngay căn cứ pháp lý và dự thảo mẫu giúp chuyên viên tự tin hơn rất nhiều khi xử lý hồ sơ một cửa.
-            <span class="case-author">— Cán bộ phụ trách Bộ phận một cửa (Dự án thí điểm) <!-- TODO(iViTech): Xin phép ghi tên đơn vị và chức danh cụ thể --></span>
+  <!-- ===================== 6b. TIN TỨC & TUYỂN DỤNG (quản trị tại /admin) ===================== -->
+  {%- assign tin_moi = site.tin_tuc | sort: "date" | reverse -%}
+  {%- assign viec_moi = site.tuyen_dung | sort: "date" | reverse -%}
+  {%- if tin_moi.size > 0 or viec_moi.size > 0 %}
+  <section id="tin-tuc" class="nd-home-section" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow-pill">Tin tức & Tuyển dụng</span>
+        <h2 class="section-title" id="newsTitle">Hoạt động mới nhất của iViTech</h2>
+      </div>
+      <div class="nd-home-grid{% if viec_moi.size > 0 and tin_moi.size > 0 %} has-jobs{% endif %}">
+        {%- if tin_moi.size > 0 %}
+        <div class="nd-home-news">
+          <div class="nd-home-col-head"><h3>Tin mới</h3><a href="tin-tuc/" data-cta="home-news-all">Xem tất cả →</a></div>
+          <div class="nd-grid nd-grid--3">
+            {% for p in tin_moi limit: 3 %}{% include the-tin-tuc.html item=p %}{% endfor %}
           </div>
         </div>
-
-        <!-- Case 2: Business -->
-        <!-- TODO(content): Cập nhật thông tin doanh nghiệp thực tế -->
-        <div class="case-card">
-          <figure class="media media--3x2"><img data-img="home-case-business" class="media__img" alt="Ảnh minh họa: nhân viên chấm công bằng nhận diện khuôn mặt" src="assets/img/generated/home-case-business-1024.webp" width="1024" height="683" loading="lazy" decoding="async" srcset="assets/img/generated/home-case-business-640.webp 640w, assets/img/generated/home-case-business-1024.webp 1024w, assets/img/generated/home-case-business-1600.webp 1600w" sizes="(min-width: 1024px) 33vw, 100vw"><span class="media__tag">Ảnh minh họa</span></figure>
-          <div>
-            <span class="case-sector-badge">Doanh nghiệp</span>
-            <h3 class="case-title">Tự động hóa bóc tách hồ sơ nhân sự & chấm công đa chi nhánh</h3>
-            
-            <div class="case-block-label">Bối cảnh:</div>
-            <p>Doanh nghiệp có gần 500 lao động tại 6 chi nhánh, phòng nhân sự tốn nhiều ngày công mỗi cuối tháng để đối soát bảng chấm công và nhập liệu CCCD.</p>
-
-            <div class="case-block-label">Giải pháp iViTech:</div>
-            <p>Triển khai iViHRM kết nối máy chấm công khuôn mặt trực tuyến và tính năng OCR bóc tách giấy tờ tùy thân tự động.</p>
-
-            <div class="case-result-badge">
-              <strong><i class="fas fa-chart-line"></i> Kết quả bước đầu:</strong>
-              <span>Rút ngắn đáng kể thời gian chốt công và tính lương; giảm thiểu tối đa sai lệch số liệu OT. <!-- TODO(iViTech): Bổ sung số liệu đo lường thực tế --></span>
-            </div>
-          </div>
-
-          <div class="case-quote">
-            <span class="case-quote-tag" style="display:block;font-size:0.75rem;font-weight:700;color:var(--primary-blue);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em;">Phản hồi từ dự án thí điểm:</span>
-            Hệ thống giúp đội ngũ HR thoát khỏi các tác vụ thủ công lặp lại để tập trung vào đào tạo và giữ chân nhân tài.
-            <span class="case-author">— Trưởng phòng Nhân sự doanh nghiệp dịch vụ <!-- TODO(iViTech): Xin phép ghi tên đơn vị và chức danh cụ thể --></span>
+        {%- endif %}
+        {%- if viec_moi.size > 0 %}
+        <div class="nd-home-jobs">
+          <div class="nd-home-col-head"><h3>Đang tuyển dụng</h3><a href="tuyen-dung/" data-cta="home-jobs-all">Xem tất cả →</a></div>
+          <div class="nd-job-list" data-nd-jobs data-nd-jobs-home>
+            {% for j in viec_moi limit: 10 %}{% include the-tuyen-dung.html item=j %}{% endfor %}
           </div>
         </div>
-
-        <!-- Case 3: School -->
-        <!-- TODO(content): Cập nhật trường học triển khai thực tế -->
-        <div class="case-card">
-          <figure class="media media--3x2"><img data-img="home-case-school" class="media__img" alt="Ảnh minh họa: câu lạc bộ STEM thực hành lắp ráp robot" src="assets/img/generated/home-case-school-1024.webp" width="1024" height="683" loading="lazy" decoding="async" srcset="assets/img/generated/home-case-school-640.webp 640w, assets/img/generated/home-case-school-1024.webp 1024w, assets/img/generated/home-case-school-1600.webp 1600w" sizes="(min-width: 1024px) 33vw, 100vw"><span class="media__tag">Ảnh minh họa</span></figure>
-          <div>
-            <span class="case-sector-badge">Giáo dục K-12</span>
-            <h3 class="case-title">Xây dựng mô hình lớp học số và CLB Robotics theo phương pháp 20/80</h3>
-            
-            <div class="case-block-label">Bối cảnh:</div>
-            <p>Trường học đã trang bị phòng máy tính nhưng học sinh chủ yếu học lý thuyết tin học cơ bản, thiếu hoạt động trải nghiệm thực hành công nghệ.</p>
-
-            <div class="case-block-label">Giải pháp iViTech:</div>
-            <p>Đồng bộ màn hình tương tác, kho học liệu Nexta và triển khai chương trình giáo dục iViVi Robotics & AI thực chiến.</p>
-
-            <div class="case-result-badge">
-              <strong><i class="fas fa-chart-line"></i> Kết quả bước đầu:</strong>
-              <span>Học sinh tự tay lắp ráp và lập trình hoàn thiện các mô hình robot thông minh trong năm học; phương pháp học tập đón nhận hào hứng. <!-- TODO(iViTech): Bổ sung số liệu trường học thực tế --></span>
-            </div>
-            <div style="margin-top: 14px;">
-              <div class="video-inline-player" style="border-radius: 10px;">
-                <iframe src="https://www.youtube-nocookie.com/embed/1-Vt5HCICZY?rel=0" title="iViVi – Video giờ học Robotics & AI theo phương pháp 20/80" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
-              </div>
-              <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; display: flex; align-items: center; gap: 6px;">
-                <i class="fas fa-play-circle text-blue"></i> <span>Video thực tế: Giờ học Robotics & AI theo phương pháp 20/80 (2:35)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="case-quote">
-            <span class="case-quote-tag" style="display:block;font-size:0.75rem;font-weight:700;color:var(--primary-blue);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em;">Phản hồi từ dự án thí điểm:</span>
-            Phương pháp 20/80 giúp học trò tiếp thu kiến thức rất tự nhiên vì các em được nhìn thấy sản phẩm mình làm ra chạy được.
-            <span class="case-author">— Giáo viên chủ nhiệm CLB STEM trường phổ thông <!-- TODO(iViTech): Xin phép ghi tên đơn vị và chức danh cụ thể --></span>
-          </div>
-        </div>
+        {%- endif %}
       </div>
     </div>
   </section>
+  {%- endif %}
 
   <!-- ===================== 7. IMPLEMENTATION PROCESS ===================== -->
   <section id="process" class="process-section" aria-labelledby="processTitle">
@@ -1164,33 +1096,14 @@
         </div>
 
         <div class="team-grid">
+          {%- for tv in site.data.doi_ngu.danh_sach %}
           <div class="team-card">
-            <div class="team-avatar-placeholder"><i class="fas fa-user-tie"></i></div>
-            <h4 class="team-name">Chủ tịch HĐQT</h4>
-            <div class="team-role">Chiến lược & Định hướng sản phẩm</div>
-            <p class="team-bio">Hơn 15 năm kinh nghiệm trong quản trị chuyển đổi số và phát triển giải pháp công nghệ công vụ.</p>
+            {% if tv.anh %}<img src="{{ tv.anh }}" alt="{{ tv.ten | escape }}" class="team-avatar-placeholder" style="object-fit:cover;padding:0;">{% else %}<div class="team-avatar-placeholder"><i class="fas {{ tv.icon | default: 'fa-user' }}"></i></div>{% endif %}
+            <h4 class="team-name">{{ tv.ten }}</h4>
+            {% if tv.chuc_vu %}<div class="team-role">{{ tv.chuc_vu }}</div>{% endif %}
+            {% if tv.gioi_thieu %}<p class="team-bio">{{ tv.gioi_thieu }}</p>{% endif %}
           </div>
-
-          <div class="team-card">
-            <div class="team-avatar-placeholder"><i class="fas fa-user-shield"></i></div>
-            <h4 class="team-name">Tổng Giám Đốc</h4>
-            <div class="team-role">Điều hành & Phát triển thị trường</div>
-            <p class="team-bio">Kinh nghiệm sâu rộng trong quản trị vận hành, triển khai dự án khu vực công và doanh nghiệp lớn.</p>
-          </div>
-
-          <div class="team-card">
-            <div class="team-avatar-placeholder"><i class="fas fa-user-cog"></i></div>
-            <h4 class="team-name">Giám Đốc Công Nghệ (CTO)</h4>
-            <div class="team-role">Kiến trúc AI & Hệ thống dữ liệu</div>
-            <p class="team-bio">Chuyên gia nghiên cứu và ứng dụng mô hình ngôn ngữ lớn (LLM), thị giác máy tính và OCR tiếng Việt.</p>
-          </div>
-
-          <div class="team-card">
-            <div class="team-avatar-placeholder"><i class="fas fa-user-graduate"></i></div>
-            <h4 class="team-name">Giám Đốc Đào Tạo</h4>
-            <div class="team-role">Chương trình iViVi & Phương pháp 20/80</div>
-            <p class="team-bio">Chuyên gia sư phạm công nghệ, cố vấn nhiều chương trình đổi mới giáo dục STEM và Robotics quốc gia.</p>
-          </div>
+          {%- endfor %}
         </div>
       </div>
     </div>
@@ -1420,6 +1333,7 @@
   </section>
 
   <!-- @include footer -->
+{%- assign tt = site.data.thong_tin -%}
 <footer class="footer-v2" role="contentinfo">
   <div class="container">
     <div class="footer-grid-4">
@@ -1429,9 +1343,9 @@
           Công ty Cổ phần Công nghệ iViTech. Kết nối dữ liệu, tri thức, phần mềm, AI, thiết bị và giáo dục để kiến tạo năng lực số thực tế.
         </p>
         <div style="display: flex; gap: 12px; margin-top: 20px;">
-          <a href="https://facebook.com/ivitech.vn" target="_blank" rel="noopener noreferrer" style="color: #ffffff;" aria-label="Facebook iViTech"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-          <a href="https://youtube.com/@ivitech" target="_blank" rel="noopener noreferrer" style="color: #ffffff;" aria-label="YouTube iViTech"><i class="fab fa-youtube" aria-hidden="true"></i></a>
-          <a href="https://zalo.me/0936946956" target="_blank" rel="noopener noreferrer" style="color: #ffffff;" aria-label="Zalo iViTech"><i class="fas fa-comment" aria-hidden="true"></i></a>
+          <a href="{{ tt.facebook }}" target="_blank" rel="noopener noreferrer" style="color: #ffffff;" aria-label="Facebook iViTech"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="{{ tt.youtube }}" target="_blank" rel="noopener noreferrer" style="color: #ffffff;" aria-label="YouTube iViTech"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://zalo.me/{{ tt.zalo }}" target="_blank" rel="noopener noreferrer" style="color: #ffffff;" aria-label="Zalo iViTech"><i class="fas fa-comment" aria-hidden="true"></i></a>
         </div>
       </div>
 
@@ -1442,6 +1356,9 @@
           <li><a href="index.html#ecosystem/layer-2">Nền tảng vận hành số</a></li>
           <li><a href="index.html#ecosystem/layer-3">Môi trường số</a></li>
           <li><a href="index.html#ecosystem/layer-4">Năng lực số</a></li>
+          <li><a href="du-an/">Dự án tiêu biểu</a></li>
+          <li><a href="tin-tuc/">Tin tức</a></li>
+          <li><a href="tuyen-dung/">Tuyển dụng</a></li>
           <li style="margin-top: 6px;"><a href="chuyen-doi-so-phu-lam.html" style="color: #7dd3fc; font-weight: 600;"><i class="fas fa-landmark" style="margin-right: 6px;"></i> CĐS Phường Phú Lâm</a></li>
         </ul>
       </div>
@@ -1481,12 +1398,12 @@
 
       <div>
         <h4 class="footer-col-title">Thông tin liên hệ</h4>
-        <p style="font-size: 0.88rem; font-weight: 700; color: #ffffff; margin-bottom: 8px;">Công ty Cổ phần Công nghệ iViTech</p>
+        <p style="font-size: 0.88rem; font-weight: 700; color: #ffffff; margin-bottom: 8px;">{{ tt.ten_cong_ty }}</p>
         <p style="font-size: 0.84rem; color: #cbd5e1; margin-bottom: 12px; line-height: 1.5;">
-          <i class="fas fa-map-marker-alt text-green" style="margin-right: 6px;" aria-hidden="true"></i> Trụ sở: Lầu 2, toà nhà Kasati, 270A, Lý Thường Kiệt, Phường Diên Hồng, TP.HCM
+          <i class="fas fa-map-marker-alt text-green" style="margin-right: 6px;" aria-hidden="true"></i> Trụ sở: {{ tt.dia_chi }}
         </p>
-        <p style="font-size: 0.85rem; margin-bottom: 6px;"><i class="fas fa-phone-alt text-green" style="margin-right: 8px;" aria-hidden="true"></i> Hotline: <a href="tel:0936946956" style="color:#ffffff;">0936 946 956</a></p>
-        <p style="font-size: 0.85rem; margin-bottom: 6px;"><i class="fas fa-envelope text-green" style="margin-right: 8px;" aria-hidden="true"></i> Email: <a href="mailto:contact@ivitech.vn" style="color:#ffffff;">contact@ivitech.vn</a></p>
+        <p style="font-size: 0.85rem; margin-bottom: 6px;"><i class="fas fa-phone-alt text-green" style="margin-right: 8px;" aria-hidden="true"></i> Hotline: <a href="tel:{{ tt.hotline | remove: ' ' }}" style="color:#ffffff;">{{ tt.hotline }}</a></p>
+        <p style="font-size: 0.85rem; margin-bottom: 6px;"><i class="fas fa-envelope text-green" style="margin-right: 8px;" aria-hidden="true"></i> Email: <a href="mailto:{{ tt.email }}" style="color:#ffffff;">{{ tt.email }}</a></p>
         <p style="font-size: 0.85rem; margin-bottom: 6px;"><i class="fas fa-globe text-green" style="margin-right: 8px;" aria-hidden="true"></i> Website: ivitech.vn</p>
       </div>
     </div>
@@ -1506,10 +1423,10 @@
 
 <!-- Mobile Sticky Bottom Bar (P1-8) -->
 <div class="mobile-sticky-bar" aria-label="Liên hệ nhanh di động">
-  <a href="tel:0936946956" class="mobile-sticky-btn mobile-sticky-call" data-cta="sticky-call">
-    <i class="fas fa-phone-alt" aria-hidden="true"></i> Gọi ngay: 0936 946 956
+  <a href="tel:{{ tt.hotline | remove: ' ' }}" class="mobile-sticky-btn mobile-sticky-call" data-cta="sticky-call">
+    <i class="fas fa-phone-alt" aria-hidden="true"></i> Gọi ngay: {{ tt.hotline }}
   </a>
-  <a href="https://zalo.me/0936946956" target="_blank" rel="noopener noreferrer" class="mobile-sticky-btn mobile-sticky-zalo" data-cta="sticky-zalo">
+  <a href="https://zalo.me/{{ tt.zalo }}" target="_blank" rel="noopener noreferrer" class="mobile-sticky-btn mobile-sticky-zalo" data-cta="sticky-zalo">
     <i class="fas fa-comment-dots" aria-hidden="true"></i> Nhắn Zalo
   </a>
 </div>
@@ -1555,6 +1472,7 @@
   <script src="js/videos-data.js"></script>
   <script src="js/simulator-data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/noi-dung.js?v=1" defer></script>
 <!-- motion-kit body --><script src="assets/js/motion.js?v=20" defer></script><!-- /motion-kit -->
 </body>
 </html>

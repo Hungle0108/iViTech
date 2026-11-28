@@ -4,11 +4,10 @@
   "description": "iViTech Modern Landing Page & Ecosystem",
   "main": "index.html",
   "scripts": {
-    "dev": "npx serve .",
-    "serve": "npx serve .",
-    "start": "python -m http.server 8080",
-    "start:node": "npx serve -l 8080 .",
-    "server": "python -m http.server 8080"
+    "dev": "bundle exec jekyll serve --livereload",
+    "build": "bundle exec jekyll build",
+    "setup": "bundle install",
+    "sync-partials": "python tools/build_partials.py"
   },
   "keywords": [
     "ivitech",

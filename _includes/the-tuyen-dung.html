@@ -1,0 +1,18 @@
+{%- assign j = include.item -%}
+<article class="nd-job" data-han-nop="{{ j.han_nop | date: '%Y-%m-%d' }}" data-trang-thai="{{ j.trang_thai }}">
+  <div class="nd-job-main">
+    <div class="nd-meta">
+      {% if j.phong_ban %}<span class="nd-badge">{{ j.phong_ban }}</span>{% endif %}
+      <span class="nd-job-status">{{ j.trang_thai | default: 'Đang tuyển' }}</span>
+    </div>
+    <h3 class="nd-card-title"><a href="{{ j.url }}">{{ j.title }}</a></h3>
+    {% if j.tom_tat %}<p class="nd-card-desc">{{ j.tom_tat }}</p>{% endif %}
+    <ul class="nd-job-facts">
+      {% if j.dia_diem %}<li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ j.dia_diem }}</li>{% endif %}
+      {% if j.hinh_thuc %}<li><i class="fas fa-briefcase" aria-hidden="true"></i> {{ j.hinh_thuc }}</li>{% endif %}
+      {% if j.muc_luong %}<li><i class="fas fa-money-bill-wave" aria-hidden="true"></i> {{ j.muc_luong }}</li>{% endif %}
+      {% if j.han_nop %}<li><i class="fas fa-calendar-alt" aria-hidden="true"></i> Hạn nộp: {{ j.han_nop | date: "%d/%m/%Y" }}</li>{% endif %}
+    </ul>
+  </div>
+  <a href="{{ j.url }}" class="btn btn-primary btn-sm nd-job-cta" data-cta="job-detail">Xem chi tiết</a>
+</article>

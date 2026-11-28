@@ -1,0 +1,14 @@
+tieu_de: Đồng hành chuyển đổi số cùng các cơ quan, tổ chức và cơ sở giáo dục
+danh_sach:
+  - ten: UBND Cấp cơ sở & Phường Xã
+    icon: fa-landmark
+    mau: text-navy
+  - ten: Hệ thống Trường Phổ thông K-12
+    icon: fa-school
+    mau: text-green
+  - ten: Doanh nghiệp & Tập đoàn
+    icon: fa-building
+    mau: text-blue
+  - ten: Trung tâm Đào tạo Kỹ năng số
+    icon: fa-book-reader
+    mau: text-navy
