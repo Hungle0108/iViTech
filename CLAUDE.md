@@ -65,6 +65,11 @@
 - **Mọi trang trong `TARGET_PAGES` đều có front matter `---`** vì partial footer dùng Liquid (`{{ tt.hotline }}`…). Trang mới dùng partial cũng phải có front matter. Không viết `{{`/`{%` thô trong HTML/JS của các trang này.
 - Menu: "Tin tức", "Tuyển dụng" nằm ở topbar trên desktop. Trong `.nav-links` chúng có class `nav-item--mobile` nên chỉ hiện ở mobile (≤768px). Trang sản phẩm có `<style>` inline ghi đè `.nav-item`, nên rule CSS phải đủ cụ thể.
 - Hướng dẫn cho người dùng: `HUONG-DAN-QUAN-TRI.md`.
+- Dải logo đối tác trên trang chủ: `_includes/dai-logo-doi-tac.html` (marquee, class `.u421`, giữ dòng license MIT ở đầu file). Dữ liệu từ `_data/doi_tac.yml`. Khi bật giảm chuyển động thì đứng yên, xếp giữa.
+
+## Thiết kế lại (đang chờ duyệt)
+- `design/mockup-trang-chu.html` (+ ảnh `design/mockup-trang-chu-desktop.png`): bản mẫu trang chủ phong cách "deel.com". Nền kem, font tiêu đề Bricolage Grotesque, nội dung Be Vietnam Pro, khối màu phẳng, bo góc lớn. `design/` bị loại khỏi Jekyll build. Chưa áp vào site thật.
+- Tránh các mẫu "AI slop": chữ gradient, quầng sáng/radial glow, chấm nhấp nháy, viền nhấn bên trái, thẻ lồng thẻ, chữ in hoa toàn bộ.
 
 ## Lưu ý & nợ kỹ thuật
 - **Form liên hệ đang là mock**: `js/main.js` khai báo `FORM_ENDPOINT = 'https://api.ivitech.vn/v1/contact'` nhưng chỉ `setTimeout` 800ms rồi báo thành công. Chưa gửi dữ liệu thật.

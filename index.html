@@ -406,14 +406,7 @@
 
       <!-- Partner / Customer Badges (Grayscale, hover color) -->
       <!-- TODO(content): Bổ sung logo khách hàng và đối tác chính thức sau khi được chấp thuận sử dụng thương hiệu -->
-      <div class="trust-logos-grid">
-        {%- for dt in site.data.doi_tac.danh_sach %}
-        <div class="trust-logo-card">
-          {% if dt.logo %}<img src="{{ dt.logo }}" alt="{{ dt.ten | escape }}" style="max-height:36px;width:auto;">{% else %}<i class="fas {{ dt.icon | default: 'fa-handshake' }} {{ dt.mau | default: 'text-navy' }}"></i>{% endif %}
-          <span>{{ dt.ten }}</span>
-        </div>
-        {%- endfor %}
-      </div>
+      {% include dai-logo-doi-tac.html %}
 
       <!-- TODO(iViTech): Bổ sung số liệu kết quả thực tế (số hồ sơ đã số hóa, số đơn vị, số học sinh) khi có số liệu chính thức -->
     </div>

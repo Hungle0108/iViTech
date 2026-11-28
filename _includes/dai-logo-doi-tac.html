@@ -1,0 +1,83 @@
+<!-- Lucian UX/UI Prompt #421 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#421 -->
+{%- comment -%}
+  Dải logo khách hàng & đối tác chạy chậm, mờ dần ở hai đầu; rê chuột thì dừng êm và chỉ logo dưới con trỏ rõ lên.
+  Dữ liệu: _data/doi_tac.yml (sửa trong /admin → Thông tin chung → Khách hàng & Đối tác).
+  Site chỉ có giao diện sáng, nên các token --ux-* được ánh xạ sang biến màu sẵn có của site.
+{%- endcomment -%}
+<style>
+.u421{
+  --ux-ink:var(--text-dark,#0f172a);
+  --ux-ink-2:var(--text-body,#334155);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+  position:relative;width:100%;color:var(--ux-ink)
+}
+.u421,.u421 *,.u421 *::before,.u421 *::after{box-sizing:border-box}
+.u421-mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.u421-tr{display:flex;width:max-content;will-change:transform}
+.u421-tr ul{display:flex;gap:34px;margin:0;padding:0 17px;list-style:none}
+.u421-lg{display:flex;align-items:center;gap:10px;height:52px;color:var(--ux-ink-2);white-space:nowrap;opacity:.8;transition:opacity .35s var(--ux-ease),color .35s,transform .45s var(--ux-spring)}
+.u421-mq:hover .u421-lg{opacity:.35}
+.u421-mq .u421-lg:hover{opacity:1;color:var(--ux-ink);transform:scale(1.06)}
+.u421-lg i{font-size:20px;width:22px;text-align:center;flex:none}
+.u421-lg img{height:32px;width:auto;flex:none}
+.u421-lg span{font-size:17px;font-weight:700;line-height:1;letter-spacing:-.01em}
+/* Giảm chuyển động: không chạy, không che hai đầu, xếp gọn ở giữa */
+.u421--static .u421-mq{-webkit-mask-image:none;mask-image:none}
+.u421--static .u421-tr{width:100%;justify-content:center}
+.u421--static .u421-tr ul{flex:1 1 auto}
+.u421--static .u421-tr ul{flex-wrap:wrap;justify-content:center;row-gap:4px}
+@media (prefers-reduced-motion:reduce){
+  .u421-lg{transition-duration:.001ms}
+  .u421-mq .u421-lg:hover{transform:none}
+}
+</style>
+<div class="u421">
+  <div class="u421-mq">
+    <div class="u421-tr">
+      <ul aria-label="Khách hàng và đối tác">
+        {%- for dt in site.data.doi_tac.danh_sach %}
+        <li class="u421-lg">{% if dt.logo %}<img src="{{ dt.logo }}" alt="" aria-hidden="true">{% else %}<i class="fas {{ dt.icon | default: 'fa-handshake' }} {{ dt.mau | default: 'text-navy' }}" aria-hidden="true"></i>{% endif %}<span>{{ dt.ten }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var mq = root.querySelector('.u421-mq'), tr = root.querySelector('.u421-tr');
+  var base = tr.querySelector('ul');
+  if (!base || !base.children.length) return;
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rm) { root.classList.add('u421--static'); return; }
+
+  // Danh sách thật thường ngắn: nhân bản các mục cho đến khi một vòng dài hơn khung nhìn, rồi nhân đôi để chạy liền mạch
+  var items = Array.prototype.slice.call(base.children);
+  var guard = 0;
+  while (base.offsetWidth < mq.offsetWidth + 40 && guard++ < 20) {
+    items.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); base.appendChild(c); });
+  }
+  var copy = base.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.removeAttribute('aria-label');
+  tr.appendChild(copy);
+
+  var x = 0, v = 26, target = 26, last = 0, half = 0;
+  mq.addEventListener('pointerenter', function () { target = 0; });
+  mq.addEventListener('pointerleave', function () { target = 26; });
+  window.addEventListener('resize', function () { half = 0; });
+  function frame(now) {
+    if (!root.isConnected) return;
+    var dt = last ? Math.min(.05, (now - last) / 1000) : 0;
+    last = now;
+    if (!half) half = tr.firstElementChild.offsetWidth;
+    v += (target - v) * Math.min(1, dt * 3.2);
+    x -= v * dt;
+    if (half && x <= -half) x += half;
+    tr.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>

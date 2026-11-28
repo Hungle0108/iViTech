@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Bản thiết kế mẫu — Trang chủ iViTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1b3f; --navy:#002561; --blue:#2363eb; --blue-soft:#e8efff;
+  --green:#39d353; --green-dk:#15803d; --mint:#e7f7ea;
+  --cream:#faf7f0; --sand:#f1ebdf; --line:#e3ddd0; --muted:#5b6478; --body:#2b3447;
+  --r-xl:32px; --r-lg:24px; --r-md:16px;
+  --display:'Bricolage Grotesque', system-ui, sans-serif;
+  --text:'Be Vietnam Pro', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--text);color:var(--body);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);letter-spacing:-0.02em;line-height:1.08}
+.mark{background:var(--green);color:var(--ink);padding:0 .12em;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.label{font-weight:600;font-size:.95rem;color:var(--green-dk);margin-bottom:14px;display:block}
+
+/* Ghi chú bản mẫu */
+.proto-bar{background:var(--ink);color:#e5e7eb;font-size:.82rem;text-align:center;padding:8px 16px}
+.proto-bar b{color:var(--green)}
+.note{display:inline-block;font-size:.72rem;font-weight:600;color:#8a6d1a;background:#fff4cc;border:1px dashed #e3c35c;border-radius:6px;padding:2px 8px;margin-top:10px}
+
+/* Nút */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;border-radius:999px;padding:15px 26px;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--navy)}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-green{background:var(--green);color:var(--ink)}
+.arrow{display:inline-block;transition:transform .15s}
+.btn:hover .arrow,.link:hover .arrow{transform:translateX(4px)}
+.link{font-weight:700;color:var(--ink);display:inline-flex;gap:8px;align-items:center;border-bottom:2px solid var(--green);padding-bottom:2px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:32px;height:76px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--navy)}
+.logo img{height:40px}
+.nav-links{display:flex;gap:28px;font-weight:600;font-size:.95rem;color:var(--ink);margin-right:auto}
+.nav-links a:hover{color:var(--blue)}
+.nav-right{display:flex;align-items:center;gap:20px;font-weight:600;font-size:.95rem}
+.nav .btn{padding:11px 20px;font-size:.92rem}
+
+/* Hero */
+.hero{background:var(--cream);padding:72px 0 96px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:800;margin-bottom:24px}
+.hero p.lead{font-size:1.2rem;color:var(--body);max-width:540px;margin-bottom:36px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+.hero-roles{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.92rem;color:var(--muted)}
+.hero-roles a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;color:var(--ink)}
+.hero-roles a:hover{border-color:var(--ink)}
+
+/* Collage sản phẩm */
+.collage{position:relative;min-height:540px}
+.panel{position:absolute;inset:0 0 40px 40px;background:var(--navy);border-radius:var(--r-xl)}
+.ui{position:absolute;background:#fff;border-radius:20px;box-shadow:0 18px 40px rgba(11,27,63,.18);font-size:.85rem}
+.ui-chat{top:48px;left:0;width:78%;padding:22px}
+.ui-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ui-head strong{font-family:var(--display);font-size:1.05rem;color:var(--ink)}
+.tag{font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--mint);color:var(--green-dk)}
+.q{background:var(--blue-soft);color:var(--navy);border-radius:14px 14px 4px 14px;padding:12px 14px;margin-left:18%;margin-bottom:12px;font-weight:500}
+.a{background:#f6f7f9;border-radius:14px 14px 14px 4px;padding:14px;color:var(--body);line-height:1.55}
+.a b{color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips span{border:1px solid #d6dbe4;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:600;color:var(--ink)}
+.ui-ocr{right:0;top:330px;width:52%;padding:18px}
+.ocr-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef0f4}
+.ocr-row:last-child{border:0}
+.ocr-row span{color:var(--muted)}
+.ocr-row b{color:var(--ink)}
+.ui-stat{left:6%;bottom:0;padding:16px 20px;display:flex;gap:14px;align-items:center}
+.ui-stat .big{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--ink);line-height:1}
+.ui-stat small{display:block;color:var(--muted);font-size:.78rem;max-width:150px;line-height:1.35}
+
+/* Logo strip */
+.logos{padding:40px 0;border-bottom:1px solid var(--line);background:var(--cream)}
+.logos p{text-align:center;color:var(--muted);font-weight:600;margin-bottom:22px}
+.logo-row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.logo-ph{height:56px;border:1.5px dashed #cfc6b3;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#9a8f78;font-size:.8rem;font-weight:600;text-align:center;padding:0 8px}
+
+/* Section chung */
+section{padding:112px 0}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(2rem,4vw,3.25rem);font-weight:800;margin-bottom:16px}
+.sec-head p{font-size:1.12rem;color:var(--muted)}
+
+/* Hệ sinh thái tabs */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tab{font-family:var(--text);font-weight:700;font-size:.95rem;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:11px 20px;cursor:pointer}
+.tab .n{color:var(--muted);margin-right:6px;font-weight:600}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab[aria-selected="true"] .n{color:var(--green)}
+.tabpanel{background:var(--sand);border-radius:var(--r-xl);padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.tabpanel[hidden]{display:none}
+.tabpanel h3{font-size:2.1rem;font-weight:800;margin-bottom:16px}
+.tabpanel p{font-size:1.05rem;margin-bottom:22px}
+.ticks{list-style:none;margin-bottom:28px}
+.ticks li{padding-left:30px;position:relative;margin-bottom:10px;font-weight:500;color:var(--ink)}
+.ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--green)}
+.ticks li::after{content:"";position:absolute;left:5px;top:9px;width:8px;height:5px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.prod-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.prod-list span{background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem;color:var(--ink)}
+.shot{background:#fff;border-radius:var(--r-lg);padding:14px;box-shadow:0 18px 40px rgba(11,27,63,.12)}
+.shot img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* Theo vai trò */
+.roles{background:var(--cream)}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.role{border-radius:var(--r-xl);padding:36px;display:flex;flex-direction:column;min-height:440px;transition:transform .2s}
+.role:hover{transform:translateY(-4px)}
+.role h3{font-size:1.75rem;font-weight:800;margin-bottom:12px}
+.role p{margin-bottom:20px}
+.role ul{list-style:none;margin-bottom:28px}
+.role li{padding:10px 0;border-top:1px solid rgba(11,27,63,.12);font-weight:600}
+.role .link{margin-top:auto;align-self:flex-start}
+.role-gov{background:var(--navy);color:#cbd5e1}
+.role-gov h3{color:#fff}.role-gov li{color:#fff;border-color:rgba(255,255,255,.16)}
+.role-gov .link{color:#fff}
+.role-biz{background:var(--blue-soft)}
+.role-edu{background:var(--mint)}
+
+/* Số liệu */
+.stats{background:var(--ink);color:#cbd5e1}
+.stats .sec-head h2{color:#fff}
+.stats .sec-head p{color:#94a3b8}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.stat{padding:8px 40px 8px 0;border-left:1px solid rgba(255,255,255,.14);padding-left:32px}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .num{font-family:var(--display);font-weight:800;font-size:clamp(3rem,6vw,5rem);color:#fff;line-height:1;letter-spacing:-.03em}
+.stat .num em{font-style:normal;color:var(--green)}
+.stat p{margin-top:14px;font-size:1.02rem}
+
+/* Case study */
+.case-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.case{border-radius:var(--r-xl);overflow:hidden;background:var(--sand);display:flex;flex-direction:column}
+.case img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.case-body{padding:32px;display:flex;flex-direction:column;flex:1}
+.case .sector{font-weight:700;font-size:.85rem;color:var(--green-dk);margin-bottom:10px}
+.case h3{font-size:1.6rem;font-weight:800;margin-bottom:14px}
+.case blockquote{font-family:var(--display);font-size:1.2rem;font-weight:600;color:var(--ink);line-height:1.4;margin:auto 0 0;padding-top:20px}
+.case cite{display:block;font-style:normal;font-size:.88rem;color:var(--muted);margin-top:10px;font-family:var(--text);font-weight:500}
+.case-side{display:grid;gap:20px}
+.case-side .case{flex-direction:row}
+.case-side .case img{width:42%;aspect-ratio:auto;height:100%}
+.case-side .case-body{padding:26px}
+.case-side h3{font-size:1.25rem}
+
+/* Quy trình */
+.process{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 22px}
+.step .no{font-family:var(--display);font-weight:800;font-size:2.6rem;color:var(--ink);line-height:1}
+.step .time{display:inline-block;font-size:.78rem;font-weight:700;color:var(--green-dk);background:var(--mint);border-radius:999px;padding:3px 10px;margin:14px 0 12px}
+.step h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.step p{font-size:.92rem;color:var(--muted)}
+
+/* Tin tức & tuyển dụng */
+.news-grid{display:grid;grid-template-columns:2fr 1fr;gap:48px}
+.col-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.col-head h3{font-size:1.5rem;font-weight:800}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.post img{border-radius:var(--r-md);aspect-ratio:3/2;object-fit:cover;width:100%;margin-bottom:14px}
+.post small{color:var(--muted);font-weight:600}
+.post h4{font-family:var(--display);font-size:1.2rem;color:var(--ink);line-height:1.3;margin-top:6px}
+.job{display:block;border-top:1px solid var(--line);padding:18px 0}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job h4{font-family:var(--display);font-size:1.12rem;color:var(--ink);margin-bottom:4px}
+.job small{color:var(--muted)}
+.job:hover h4{color:var(--blue)}
+
+/* CTA cuối */
+.cta{padding:0 0 112px}
+.cta-box{background:var(--blue);border-radius:var(--r-xl);padding:72px 64px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;color:#dbe6ff}
+.cta-box h2{color:#fff;font-size:clamp(2rem,4vw,3.1rem);font-weight:800;margin-bottom:16px}
+.cta-actions{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cta-actions .btn-dark{background:#fff;color:var(--ink)}
+.cta-actions .phone{font-family:var(--display);font-size:1.6rem;font-weight:800;color:#fff}
+
+footer{background:var(--ink);color:#94a3b8;padding:72px 0 32px;font-size:.92rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
+footer h5{color:#fff;font-size:.95rem;margin-bottom:14px;font-family:var(--text)}
+footer li{list-style:none;margin-bottom:10px}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid,.tabpanel,.cta-box,.news-grid,.case-grid{grid-template-columns:1fr}
+  .role-grid{grid-template-columns:1fr}
+  .role{min-height:0}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .logo-row{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+@media (max-width:640px){
+  section{padding:72px 0}
+  .wrap{padding:0 16px}
+  .hero{padding:44px 0 64px}
+  .collage{min-height:500px}
+  .panel{inset:0 0 40px 24px}
+  .ui-chat{width:92%}
+  .ui-ocr{width:72%;top:330px}
+  .tabpanel{padding:28px 22px}
+  .stat-grid{grid-template-columns:1fr;gap:32px}
+  .stat,.stat:first-child{border:0;padding:0}
+  .steps{grid-template-columns:1fr}
+  .posts{grid-template-columns:1fr}
+  .case-side .case{flex-direction:column}
+  .case-side .case img{width:100%;aspect-ratio:16/9}
+  .cta-box{padding:40px 24px}
+  .nav-right .hide-sm{display:none}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="proto-bar"><b>Bản thiết kế mẫu</b> — để duyệt bố cục, màu và kiểu chữ. Nội dung, số liệu và ảnh lấy từ website hiện tại; ô vàng là chỗ cần nội dung thật.</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><img src="../brand/ivitech-primary.png" alt="iViTech"></a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="#he-sinh-thai">Sản phẩm</a>
+      <a href="#vai-tro">Giải pháp</a>
+      <a href="#du-an">Dự án</a>
+      <a href="#tin-tuc">Tin tức</a>
+      <a href="#tin-tuc">Tuyển dụng</a>
+    </nav>
+    <div class="nav-right">
+      <a href="tel:0936946956" class="hide-sm">0936 946 956</a>
+      <a href="#lien-he" class="btn btn-dark">Đặt lịch tư vấn</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Biến tri thức thành <span class="mark">năng lực số</span> thật sự</h1>
+      <p class="lead">Dữ liệu, phần mềm AI, thiết bị và đào tạo trong một hệ sinh thái. Cho cơ quan nhà nước, doanh nghiệp và nhà trường, triển khai cùng đội ngũ iViTech từ khảo sát đến vận hành.</p>
+      <div class="hero-ctas">
+        <a href="#lien-he" class="btn btn-dark">Đặt lịch tư vấn <span class="arrow">→</span></a>
+        <a href="#he-sinh-thai" class="btn btn-line">Xem sản phẩm</a>
+      </div>
+      <div class="hero-roles">Giải pháp cho:
+        <a href="#vai-tro">Cơ quan nhà nước</a><a href="#vai-tro">Doanh nghiệp</a><a href="#vai-tro">Trường học</a>
+      </div>
+    </div>
+
+    <div class="collage" aria-label="Minh họa sản phẩm">
+      <div class="panel"></div>
+      <div class="ui ui-chat">
+        <div class="ui-head"><strong>Smart iVier</strong><span class="tag">Trợ lý công vụ</span></div>
+        <div class="q">Thẩm quyền cấp giấy phép xây dựng nhà ở riêng lẻ tại phường?</div>
+        <div class="a"><b>Căn cứ Luật Xây dựng 2014 (sửa đổi 2020):</b> UBND phường tiếp nhận hồ sơ, xác nhận hiện trạng sử dụng đất… Đã tạo sẵn dự thảo phiếu tiếp nhận.
+          <div class="chips"><span>Luật Xây dựng 2014</span><span>NĐ 175/2024</span></div>
+        </div>
+      </div>
+      <div class="ui ui-ocr">
+        <div class="ui-head"><strong>iViHRM · Bóc tách CCCD</strong></div>
+        <div class="ocr-row"><span>Họ và tên</span><b>Nguyễn Văn A</b></div>
+        <div class="ocr-row"><span>Ngày sinh</span><b>12/03/1990</b></div>
+        <div class="ocr-row"><span>Trạng thái</span><b style="color:var(--green-dk)">Đã đồng bộ</b></div>
+      </div>
+      <div class="ui ui-stat"><span class="big">20/80</span><small>Lý thuyết / thực hành trong chương trình iViVi</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO STRIP -->
+<div class="logos">
+  <div class="wrap">
+    <p>Đồng hành cùng các cơ quan, doanh nghiệp và trường học</p>
+    <div class="logo-row">
+      <div class="logo-ph">Logo đối tác</div><div class="logo-ph">Logo đối tác</div><div class="logo-ph">Logo đối tác</div>
+      <div class="logo-ph">Logo đối tác</div><div class="logo-ph">Logo đối tác</div><div class="logo-ph">Logo đối tác</div>
+    </div>
+  </div>
+</div>
+
+<!-- HỆ SINH THÁI -->
+<section id="he-sinh-thai">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Hệ sinh thái iViTech</span>
+      <h2>Bốn lớp năng lực, triển khai từng bước</h2>
+      <p>Bắt đầu từ lớp đơn vị cần nhất, mở rộng khi sẵn sàng. Các lớp dùng chung dữ liệu nên không phải làm lại từ đầu.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="1"><span class="n">01</span>Dữ liệu số</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="2"><span class="n">02</span>Vận hành số</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="3"><span class="n">03</span>Môi trường học tập số</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="4"><span class="n">04</span>Năng lực số con người</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" data-panel="1">
+      <div>
+        <h3>Từ kho giấy thành dữ liệu tra cứu được</h3>
+        <p>Chỉnh lý, số hóa và bóc tách hồ sơ lưu trữ theo chuẩn văn thư, sẵn sàng cho tra cứu và trợ lý AI.</p>
+        <ul class="ticks"><li>Quy trình 6 bước: hồ sơ gốc → tri thức & AI</li><li>Bóc tách OCR tiếng Việt</li><li>Lưu trữ on-premise theo phân quyền</li></ul>
+        <a href="#" class="link">Chỉnh lý & số hóa hồ sơ <span class="arrow">→</span></a>
+      </div>
+      <div class="shot"><img src="../assets/img/generated/digitization-overview-1024.webp" alt=""></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" data-panel="2" hidden>
+      <div>
+        <h3>Trợ lý AI cho cán bộ, nhân sự chạy tự động</h3>
+        <p>Một nền tri thức, ba trợ lý chuyên năng hỗ trợ công vụ; quản trị nhân sự đa chi nhánh với chấm công khuôn mặt.</p>
+        <div class="prod-list"><span>Smart iVier</span><span>iViHRM</span></div>
+        <ul class="ticks"><li>Trả lời kèm căn cứ pháp lý</li><li>Soạn thảo văn bản đúng thể thức</li><li>OCR CCCD, hợp đồng, bảng công</li></ul>
+        <a href="#" class="link">Xem Smart iVier <span class="arrow">→</span></a>
+      </div>
+      <div class="shot"><img src="../assets/img/generated/smart-ivier-overview-1024.webp" alt=""></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" data-panel="3" hidden>
+      <div>
+        <h3>Lớp học số đồng bộ từ thiết bị đến học liệu</h3>
+        <p>Máy tính bảng, màn hình tương tác và kho học liệu số vận hành cùng nhau trong một lớp học.</p>
+        <div class="prod-list"><span>Smart Study 2</span><span>Màn hình tương tác</span><span>Nexta</span></div>
+        <ul class="ticks"><li>Giáo viên điều khiển toàn lớp</li><li>Học liệu theo chương trình</li><li>Đào tạo giáo viên tại trường</li></ul>
+        <a href="#" class="link">Xem Smart Study 2 <span class="arrow">→</span></a>
+      </div>
+      <div class="shot"><img src="../assets/img/generated/smart-study-2-overview-1024.webp" alt=""></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" data-panel="4" hidden>
+      <div>
+        <h3>Học sinh làm ra sản phẩm công nghệ của chính mình</h3>
+        <p>Chương trình Robotics & AI iViVi theo phương pháp 20/80: 20% lý thuyết nền tảng, 80% thực hành sáng tạo.</p>
+        <div class="prod-list"><span>iViVi</span></div>
+        <ul class="ticks"><li>Lắp ráp và lập trình robot</li><li>Câu lạc bộ STEM tại trường</li><li>Giáo trình và đào tạo giáo viên</li></ul>
+        <a href="#" class="link">Xem iViVi <span class="arrow">→</span></a>
+      </div>
+      <div class="shot"><img src="../assets/img/generated/ivivi-overview-1024.webp" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- THEO VAI TRÒ -->
+<section class="roles" id="vai-tro">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Giải pháp theo đơn vị</span>
+      <h2>Bắt đầu đúng chỗ với từng loại tổ chức</h2>
+    </div>
+    <div class="role-grid">
+      <a href="#" class="role role-gov">
+        <h3>Cơ quan nhà nước</h3>
+        <p>UBND phường, xã và cơ quan cấp cơ sở.</p>
+        <ul><li>Smart iVier — 3 trợ lý AI công vụ</li><li>Chỉnh lý, số hóa hồ sơ lưu trữ</li><li>Đào tạo cán bộ dùng AI</li></ul>
+        <span class="link">Lộ trình cho cơ quan <span class="arrow">→</span></span>
+      </a>
+      <a href="#" class="role role-biz">
+        <h3>Doanh nghiệp</h3>
+        <p>Bộ phận nhân sự và quản trị đa chi nhánh.</p>
+        <ul><li>iViHRM — chấm công, tính lương</li><li>OCR hồ sơ nhân sự</li><li>Số hóa tài liệu nội bộ</li></ul>
+        <span class="link">Lộ trình cho doanh nghiệp <span class="arrow">→</span></span>
+      </a>
+      <a href="#" class="role role-edu">
+        <h3>Trường học</h3>
+        <p>Phổ thông K-12 và trung tâm đào tạo.</p>
+        <ul><li>Lớp học số Smart Study 2</li><li>Học liệu Nexta</li><li>Robotics & AI iViVi 20/80</li></ul>
+        <span class="link">Lộ trình cho nhà trường <span class="arrow">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SỐ LIỆU -->
+<section class="stats">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Kết quả đo được, không chỉ là phần mềm</h2>
+      <p>Số liệu từ các dự án đã triển khai.</p>
+      <span class="note">Cần iViTech xác nhận số liệu chính thức trước khi đưa lên</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><div class="num">12.000<em>+</em></div><p>tập hồ sơ địa chính được chỉnh lý và số hóa tại một UBND cấp cơ sở</p></div>
+      <div class="stat"><div class="num">6</div><p>chi nhánh, gần 500 lao động dùng chung một hệ thống chấm công iViHRM</p></div>
+      <div class="stat"><div class="num">80<em>%</em></div><p>thời lượng là thực hành trong chương trình Robotics & AI iViVi</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DỰ ÁN -->
+<section id="du-an">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Dự án tiêu biểu</span>
+      <h2>Chuyển đổi số từ thực tiễn cơ sở</h2>
+    </div>
+    <div class="case-grid">
+      <article class="case">
+        <img src="../assets/img/generated/home-case-public-1024.webp" alt="">
+        <div class="case-body">
+          <div class="sector">Khu vực công · Phường Phú Lâm</div>
+          <h3>Chuẩn hóa kho hồ sơ địa chính và trợ lý văn bản AI</h3>
+          <p>Chỉnh lý, số hóa OCR và triển khai Smart iVier hỗ trợ cán bộ tra cứu quy định, soạn phiếu hẹn.</p>
+          <blockquote>“Có ngay căn cứ pháp lý và dự thảo mẫu giúp chuyên viên tự tin hơn khi xử lý hồ sơ một cửa.”<cite>Cán bộ Bộ phận một cửa</cite></blockquote>
+        </div>
+      </article>
+      <div class="case-side">
+        <article class="case">
+          <img src="../assets/img/generated/home-case-business-1024.webp" alt="">
+          <div class="case-body"><div class="sector">Doanh nghiệp</div><h3>Chấm công và hồ sơ nhân sự cho 6 chi nhánh</h3><a href="#" class="link" style="margin-top:auto">Xem dự án <span class="arrow">→</span></a></div>
+        </article>
+        <article class="case">
+          <img src="../assets/img/generated/home-case-school-1024.webp" alt="">
+          <div class="case-body"><div class="sector">Giáo dục K-12</div><h3>Lớp học số và CLB Robotics theo phương pháp 20/80</h3><a href="#" class="link" style="margin-top:auto">Xem dự án <span class="arrow">→</span></a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUY TRÌNH -->
+<section class="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Cách chúng tôi làm việc</span>
+      <h2>Năm bước, có mốc thời gian rõ ràng</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="no">01</div><span class="time">1–3 ngày</span><h3>Khảo sát</h3><p>Hiểu quy trình, dữ liệu và con người hiện có.</p></div>
+      <div class="step"><div class="no">02</div><span class="time">3–5 ngày</span><h3>Thiết kế lộ trình</h3><p>Chọn lớp giải pháp ưu tiên và chỉ số đo lường.</p></div>
+      <div class="step"><div class="no">03</div><span class="time">2–4 tuần</span><h3>Triển khai</h3><p>Cài đặt, số hóa dữ liệu, cấu hình theo đơn vị.</p></div>
+      <div class="step"><div class="no">04</div><span class="time">1 tuần</span><h3>Đào tạo</h3><p>Hướng dẫn trực tiếp cho người dùng hằng ngày.</p></div>
+      <div class="step"><div class="no">05</div><span class="time">Dài hạn</span><h3>Đồng hành</h3><p>Hỗ trợ vận hành, cập nhật và mở rộng.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIN TỨC & TUYỂN DỤNG -->
+<section id="tin-tuc">
+  <div class="wrap news-grid">
+    <div>
+      <div class="col-head"><h3>Tin mới</h3><a href="#" class="link">Tất cả tin <span class="arrow">→</span></a></div>
+      <div class="posts">
+        <a href="#" class="post"><img src="../assets/img/generated/home-about-1024.webp" alt=""><small>Sự kiện · 20/11/2026</small><h4>Tiêu đề tin tức do HR đăng từ trang quản trị</h4></a>
+        <a href="#" class="post"><img src="../assets/img/generated/home-role-school-1024.webp" alt=""><small>Dự án mới · 12/11/2026</small><h4>Tin thứ hai hiển thị theo ngày đăng mới nhất</h4></a>
+      </div>
+      <span class="note">Tin mẫu, sẽ lấy từ trang quản trị</span>
+    </div>
+    <div>
+      <div class="col-head"><h3>Đang tuyển</h3><a href="#" class="link">Tất cả <span class="arrow">→</span></a></div>
+      <a href="#" class="job"><h4>Chuyên viên triển khai giải pháp</h4><small>TP.HCM · Toàn thời gian</small></a>
+      <a href="#" class="job"><h4>Kỹ sư AI / OCR tiếng Việt</h4><small>TP.HCM · Toàn thời gian</small></a>
+      <a href="#" class="job"><h4>Giáo viên Robotics iViVi</h4><small>TP.HCM · Bán thời gian</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta" id="lien-he">
+  <div class="wrap">
+    <div class="cta-box">
+      <div>
+        <h2>Bắt đầu từ một buổi khảo sát miễn phí</h2>
+        <p>Chuyên gia iViTech gặp đơn vị của bạn, xác định lớp giải pháp cần làm trước. Phản hồi trong 1 ngày làm việc.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-dark">Đặt lịch tư vấn <span class="arrow">→</span></a>
+        <a href="#" class="btn btn-green">Nhắn Zalo</a>
+        <span class="phone">0936 946 956</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><img src="../brand/ivitech-primary.png" alt="iViTech" style="height:44px;filter:brightness(0) invert(1);margin-bottom:16px"><p>Công ty Cổ phần Công nghệ iViTech<br>Lầu 2, toà nhà Kasati, 270A Lý Thường Kiệt, Phường Diên Hồng, TP.HCM</p></div>
+      <div><h5>Sản phẩm</h5><ul><li>Smart iVier</li><li>iViHRM</li><li>Chỉnh lý & số hóa</li><li>Smart Study 2</li><li>iViVi</li></ul></div>
+      <div><h5>Công ty</h5><ul><li>Về iViTech</li><li>Dự án</li><li>Tin tức</li><li>Tuyển dụng</li></ul></div>
+      <div><h5>Liên hệ</h5><ul><li>0936 946 956</li><li>contact@ivitech.vn</li><li>Zalo · Facebook · YouTube</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 iViTech</span><span>Điều khoản · Chính sách bảo mật · Quy định sử dụng AI</span></div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected', x===t)});
+    document.querySelectorAll('.tabpanel').forEach(function(p){p.hidden = p.dataset.panel !== t.dataset.tab});
+  });
+});
+</script>
+</body>
+</html>
