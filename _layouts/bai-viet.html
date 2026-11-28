@@ -11,7 +11,7 @@ layout: default
       <div class="nd-meta nd-meta--light">
         {% if page.danh_muc %}<span class="nd-badge">{{ page.danh_muc }}</span>{% endif %}
         <time datetime="{{ page.date | date_to_xmlschema }}"><i class="far fa-calendar" aria-hidden="true"></i> {{ page.date | date: "%d/%m/%Y" }}</time>
-        {% if page.tac_gia %}<span><i class="far fa-user" aria-hidden="true"></i> {{ page.tac_gia }}</span>{% endif %}
+        <span><i class="far fa-user" aria-hidden="true"></i> {{ page.tac_gia | default: "iViTech" }}</span>
       </div>
       <h1 class="nd-hero-title">{{ page.title }}</h1>
       {% if page.tom_tat %}<p class="nd-hero-desc">{{ page.tom_tat }}</p>{% endif %}

@@ -54,7 +54,7 @@ collections:
         default: Tin công ty
       - { label: Ảnh bìa, name: anh_bia, widget: image, required: false, hint: "Ảnh ngang, tỉ lệ 3:2, nên dưới 500 KB." }
       - { label: Tóm tắt, name: tom_tat, widget: text, hint: "1–2 câu, hiện trên thẻ tin và khi chia sẻ Facebook/Zalo." }
-      - { label: Tác giả, name: tac_gia, widget: string, required: false }
+      - { label: Tác giả, name: tac_gia, widget: string, default: iViTech, required: false, hint: "Mặc định là iViTech." }
       - { label: Hiển thị trên website, name: published, widget: boolean, default: true, hint: "Tắt để lưu bài ở dạng ẩn." }
       - { label: Nội dung, name: body, widget: markdown }
 
