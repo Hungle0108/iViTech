@@ -1,4 +1,0 @@
-BAN XEM THU (da build san) - chi de xem tren may, se xoa truoc khi gop vao main.
-Chay trong thu muc nay:  python -m http.server 8080
-Roi mo: http://localhost:8080/
-(Khong co video va file PDF ho so nang luc de nhe dung luong.)

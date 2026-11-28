@@ -2,7 +2,7 @@
 
 ## Tổng quan
 - Website landing page của **Công ty Cổ phần Công nghệ iViTech**, tên miền **ivitech.vn** (file `CNAME`), deploy bằng **GitHub Pages** (bản xem trước: `hungle0108.github.io/iViTech`).
-- Site tĩnh HTML + CSS + JS vanilla, **build bằng Jekyll 3.10 do GitHub Pages tự chạy** (từ nhánh `main`). Trang quản trị nội dung ở `/admin` dùng Decap CMS + DecapBridge (xem mục "Trang quản trị"). Toàn bộ nội dung bằng **tiếng Việt**, khi viết nội dung giữ đúng tiếng Việt có dấu, UTF-8.
+- Site tĩnh HTML + CSS + JS vanilla, **build bằng Jekyll 3.10 do GitHub Pages tự chạy** (từ nhánh `main`). Trang quản trị nội dung ở `/admin` dùng Decap CMS + DecapBridge (xem mục "Trang quản trị"). Đã gộp vào `main` ngày 28/11/2026. Toàn bộ nội dung bằng **tiếng Việt**, khi viết nội dung giữ đúng tiếng Việt có dấu, UTF-8.
 - Định vị: hệ sinh thái AI, chuyển đổi số và giáo dục công nghệ cho 3 nhóm khách hàng: **cơ quan nhà nước / phường xã**, **doanh nghiệp**, **trường học**.
 - Thông điệp: "Kiến tạo năng lực số từ tri thức và công nghệ". Nguyên tắc AI: "Đúng nguồn • Đúng quyền • Có kiểm chứng".
 
