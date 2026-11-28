@@ -1958,7 +1958,7 @@ p {
 
 .case-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
   margin-top: 40px;
 }
@@ -3157,3 +3157,40 @@ p {
 .topbar-link i { color: var(--brand-green-light); }
 .topbar-link:hover { color: #ffffff; }
 @media (min-width: 769px) { .nav-links > .nav-item.nav-item--mobile { display: none; } }
+
+/* Case study: 3 cột bằng nhau, nội dung bám từ trên xuống, trích dẫn dồn xuống đáy */
+.case-card { justify-content: flex-start; padding: 28px; }
+.case-card > .media:first-child { margin: -28px -28px 22px; width: calc(100% + 56px); aspect-ratio: 3 / 2; }
+.case-card > .media:first-child .media__img { width: 100%; height: 100%; object-fit: cover; }
+.case-card .btn { white-space: normal; text-align: center; }
+.case-card .case-quote { margin-top: auto; padding-top: 18px; }
+.case-card > div:not(.case-quote) { margin-bottom: 20px; }
+
+/* ==========================================================================
+   Dọn các mẫu giao diện "AI slop" (11/2026): bỏ chữ gradient, quầng sáng,
+   chấm nhấp nháy, viền nhấn bên trái, thẻ lồng thẻ, chữ in hoa toàn bộ.
+   ========================================================================== */
+.hero-v2 { background: #f7f9fc; }
+.hero-glow-orb { display: none; }
+.hero-title-main .gradient-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--primary-blue);
+}
+.eyebrow-pill,
+.trust-strip-label,
+.role-picker-label,
+.cap-badge { text-transform: none; letter-spacing: 0; }
+.eyebrow-pill { font-weight: 600; }
+.trust-strip-label { font-size: 0.95rem; font-weight: 600; }
+.green-pulse-dot { animation: none; box-shadow: none; }
+.hero-sim-card { border-color: var(--border-card); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
+.chat-bubble-ai { border: 0; border-left: 0; box-shadow: none; background: #f8fafc; border-radius: 12px; }
+.cite-chip { background: #fff; border-color: var(--border-card); color: var(--text-dark); box-shadow: none; }
+.eco-stack-tab::before { display: none; }
+.eco-stack-tab:hover { transform: none; }
+.eco-stack-tab.active { box-shadow: none; }
+/* Nền mờ khối Liên hệ phải nằm trong section (thiếu position: relative làm lớp phủ tràn lên đầu trang) */
+.contact-section-v2 { position: relative; overflow: hidden; }
+.contact-section-v2 > .container { position: relative; z-index: 1; }
