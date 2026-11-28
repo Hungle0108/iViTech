@@ -19,6 +19,13 @@ backend:
     uploadMedia: "CMS: tải lên “{{path}}”"
     deleteMedia: "CMS: xóa tệp “{{path}}”"
 
+# Lấy tên, email, ảnh đại diện người đăng nhập từ DecapBridge (PKCE)
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
+
 # Chạy thử trên máy: mở http://localhost:.../admin/ và chạy "npx decap-server" trong thư mục repo.
 # Chỉ có tác dụng khi trang được mở từ localhost, không ảnh hưởng ivitech.vn.
 local_backend: true
