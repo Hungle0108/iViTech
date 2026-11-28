@@ -55,9 +55,9 @@
 
 ## Trang quản trị (Decap CMS) — thêm 11/2026
 - Người dùng: nhân viên HR/Marketing, đăng nhập email/mật khẩu qua **DecapBridge** (`backend: git-gateway`). Mỗi lần đăng bài là một commit vào `main`, GitHub Pages build lại sau 1–2 phút. HR đăng thẳng, không có bước duyệt.
-- `admin/index.html` nạp `decap-cms@3.17.3` từ unpkg, giao diện tiếng Việt (`locale: vi`). `admin/config.yml` chứa `identity_url` với `<SITE_ID>`: **chưa điền**, phải lấy từ DecapBridge.
+- `admin/index.html` nạp `decap-cms@3.17.3` từ unpkg, giao diện tiếng Việt (`locale: vi`). `admin/config.yml` đã cấu hình DecapBridge kiểu **PKCE** (site id `a4cb83f1-6d12-49a4-915b-88f9ceea8c17`). DecapBridge bật *Hide commit author* nên commit từ admin đứng tên chủ token (Hungle0108). Có `local_backend: true` để chạy thử với `npx decap-server`.
 - Collections (định nghĩa trong `_config.yml`, file Markdown + front matter):
-  - `_tin_tuc/` → `/tin-tuc/<slug>/`, layout `bai-viet`. Trường: title, date, danh_muc, anh_bia, tom_tat, tac_gia, published.
+  - `_tin_tuc/` → `/tin-tuc/<slug>/`, layout `bai-viet`. Trường: title, date, danh_muc, anh_bia, tom_tat, tac_gia (mặc định "iViTech"), published.
   - `_tuyen_dung/` → `/tuyen-dung/<slug>/`, layout `tuyen-dung` (có JSON-LD `JobPosting`). Trường: phong_ban, dia_diem, hinh_thuc, so_luong, muc_luong, han_nop, trang_thai (Đang tuyển/Đã đóng), email_nhan_cv. Ứng viên gửi CV qua email/Zalo, **không có form upload**.
   - `_du_an/` → `/du-an/<slug>/`, layout `du-an`. 3 case study cũ của trang chủ đã chuyển vào đây. `hien_trang_chu` + `thu_tu` quyết định 3 thẻ trên trang chủ.
   - File tên `YYYY-MM-DD-slug.md`: Jekyll bỏ phần ngày khi tạo URL.

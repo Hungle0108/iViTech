@@ -6,8 +6,11 @@ backend:
   name: git-gateway
   repo: Hungle0108/iViTech
   branch: main
-  # TODO(setup): thay <SITE_ID> bằng mã site lấy từ trang quản lý DecapBridge
-  identity_url: https://auth.decapbridge.com/sites/<SITE_ID>
+  # Đăng nhập qua DecapBridge (PKCE): Google, Microsoft hoặc email/mật khẩu
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/a4cb83f1-6d12-49a4-915b-88f9ceea8c17/pkce
+  auth_token_endpoint: /sites/a4cb83f1-6d12-49a4-915b-88f9ceea8c17/token
   gateway_url: https://gateway.decapbridge.com
   commit_messages:
     create: "CMS: thêm {{collection}} “{{slug}}”"
