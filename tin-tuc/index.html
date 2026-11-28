@@ -7,25 +7,21 @@ mo_ta: Tin tức, thông cáo và hoạt động mới nhất của Công ty C�
 <header class="nd-hero">
   <div class="container">
     <span class="eyebrow-pill">Tin tức</span>
-    <h1 class="nd-hero-title">Tin tức & hoạt động của iViTech</h1>
+    <h1 class="nd-hero-title" data-nd-title>Tin tức & hoạt động của iViTech</h1>
     <p class="nd-hero-desc">Cập nhật dự án, sự kiện và câu chuyện chuyển đổi số từ cơ sở.</p>
   </div>
 </header>
 <section class="nd-section">
   <div class="container">
-    {%- assign danh_muc = ds | map: "danh_muc" | compact | uniq -%}
-    {%- if danh_muc.size > 1 %}
+    {%- assign danh_muc = "Tin công ty,Sự kiện,Dự án mới,Sản phẩm,Thông cáo báo chí" | split: "," -%}
     <div class="nd-filter" role="group" aria-label="Lọc theo danh mục" data-nd-filter=".nd-grid > .nd-card">
-      <button type="button" class="nd-chip active" data-value="">Tất cả</button>
-      {% for c in danh_muc %}<button type="button" class="nd-chip" data-value="{{ c | escape }}">{{ c }}</button>{% endfor %}
+      <a href="tin-tuc/" class="nd-chip active" data-value="">Tất cả</a>
+      {% for c in danh_muc %}<a href="tin-tuc/?danh-muc={{ c | uri_escape }}" class="nd-chip" data-value="{{ c | escape }}">{{ c }}</a>{% endfor %}
+      <a href="tuyen-dung/" class="nd-chip nd-chip--link">Tuyển dụng <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
-    {%- endif %}
-    {%- if ds.size > 0 %}
-    <div class="nd-grid nd-grid--3">
+    <div class="nd-grid nd-grid--3" data-nd-news>
       {% for p in ds %}{% include the-tin-tuc.html item=p %}{% endfor %}
     </div>
-    {%- else %}
-    <div class="nd-empty"><i class="far fa-newspaper" aria-hidden="true"></i><p>Chưa có tin tức nào. Vui lòng quay lại sau.</p></div>
-    {%- endif %}
+    <div class="nd-empty" data-nd-news-empty {% if ds.size > 0 %}hidden{% endif %}><i class="far fa-newspaper" aria-hidden="true"></i><p>Chưa có tin tức nào. Vui lòng quay lại sau.</p></div>
   </div>
 </section>

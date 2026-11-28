@@ -137,3 +137,5 @@
 .nd-home-section .nd-grid--3 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .nd-home-jobs .nd-job { flex-direction: column; align-items: stretch; padding: 18px; gap: 12px; }
 .nd-home-jobs .nd-job .nd-card-desc { display: none; }
+a.nd-chip { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.nd-chip--link { border-style: dashed; color: var(--primary-blue); }

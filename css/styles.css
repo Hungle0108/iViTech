@@ -3151,12 +3151,35 @@ p {
 }
 /* approach-cards:end */
 
-/* Tin tức / Tuyển dụng: link ở topbar (desktop), mục menu chỉ hiện trên mobile */
-.topbar-right { display: flex; align-items: center; gap: 18px; }
-.topbar-link { color: #cbd5e1; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-.topbar-link i { color: var(--brand-green-light); }
-.topbar-link:hover { color: #ffffff; }
-@media (min-width: 769px) { .nav-links > .nav-item.nav-item--mobile { display: none; } }
+/* Menu "Tin tức" thả xuống (Tin tức, Sự kiện, Thông cáo, Tuyển dụng, Dự án) */
+.nav-dropdown {
+  position: absolute; top: 100%; left: 50%; z-index: 1001;
+  width: 320px; margin: 0; padding: 10px; list-style: none;
+  background: #ffffff; border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px -8px rgba(0, 37, 97, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  opacity: 0; visibility: hidden; transform: translateX(-50%) translateY(10px);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-dropdown::before { content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+.nav-item.has-dropdown:hover .nav-dropdown,
+.nav-item.has-dropdown:focus-within .nav-dropdown,
+.nav-item.has-dropdown.is-open .nav-dropdown { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.nav-item.has-dropdown.is-open > .dd-toggle i.fa-chevron-down,
+.nav-item.has-dropdown:hover > .dd-toggle i.fa-chevron-down { transform: rotate(180deg); }
+.nav-dropdown a { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: var(--radius-sm); color: var(--text-dark); }
+.nav-dropdown a:hover, .nav-dropdown a:focus-visible { background: var(--blue-tint); }
+.nav-dropdown a i { width: 18px; margin-top: 3px; color: var(--primary-blue); text-align: center; }
+.nav-dropdown strong { display: block; font-size: 0.92rem; font-weight: 700; }
+.nav-dropdown small { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 1px; }
+.nav-dropdown a[aria-current="page"] { background: var(--blue-tint); }
+@media (max-width: 768px) {
+  .nav-item.has-dropdown { width: 100%; }
+  .nav-dropdown {
+    position: static; width: 100%; transform: none !important; box-shadow: none;
+    background: #f8fafc; margin-top: 8px; display: none; opacity: 1; visibility: visible;
+  }
+  .nav-item.has-dropdown.is-open .nav-dropdown { display: block; }
+}
 
 /* Case study: 3 cột bằng nhau, nội dung bám từ trên xuống, trích dẫn dồn xuống đáy */
 .case-card { justify-content: flex-start; padding: 28px; }

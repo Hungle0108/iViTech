@@ -43,7 +43,7 @@
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/noi-dung.css?v=1">
+  <link rel="stylesheet" href="css/noi-dung.css?v=2">
   <!-- motion-kit head -->
   <link rel="stylesheet" href="assets/css/motion.css?v=20">
   <script>(function(d){try{if(d.getAttribute('data-motion')==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion-ready');setTimeout(function(){if(!window.__ivMotion)d.classList.remove('motion-ready')},2500)}catch(e){}})(document.documentElement)</script>
@@ -127,8 +127,6 @@
       </div>
     </div>
     <div class="topbar-right">
-      <a href="tin-tuc/" class="topbar-link"><i class="far fa-newspaper" aria-hidden="true"></i> Tin tức</a>
-      <a href="tuyen-dung/" class="topbar-link"><i class="fas fa-user-plus" aria-hidden="true"></i> Tuyển dụng</a>
       <div class="lang-switch">
         <span class="active" title="Tiếng Việt">VIE</span>
       </div>
@@ -248,9 +246,19 @@
         <li class="nav-item" role="none"><a href="index.html#case-studies" class="nav-link" role="menuitem">Kết quả thực tế</a></li>
         <li class="nav-item" role="none"><a href="index.html#process" class="nav-link" role="menuitem">Quy trình</a></li>
         <li class="nav-item" role="none"><a href="index.html#about" class="nav-link" role="menuitem">Về iViTech</a></li>
-        <li class="nav-item" role="none"><a href="index.html#faq" class="nav-link" role="menuitem">Hỏi đáp</a></li>
-        <li class="nav-item nav-item--mobile" role="none"><a href="tin-tuc/" class="nav-link" role="menuitem">Tin tức</a></li>
-        <li class="nav-item nav-item--mobile" role="none"><a href="tuyen-dung/" class="nav-link" role="menuitem">Tuyển dụng</a></li>
+        <li class="nav-item has-dropdown" role="none">
+          <button class="nav-link mega-toggle-btn dd-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddTinTuc">
+            <span>Tin tức</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <ul class="nav-dropdown" id="ddTinTuc" role="menu" aria-label="Tin tức">
+            <li role="none"><a role="menuitem" href="tin-tuc/"><i class="far fa-newspaper" aria-hidden="true"></i><span><strong>Tất cả tin tức</strong><small>Hoạt động mới nhất của iViTech</small></span></a></li>
+            <li role="none"><a role="menuitem" href="tin-tuc/?danh-muc=Sự%20kiện"><i class="far fa-calendar-check" aria-hidden="true"></i><span><strong>Sự kiện</strong><small>Hội thảo, đào tạo, ra mắt sản phẩm</small></span></a></li>
+            <li role="none"><a role="menuitem" href="tin-tuc/?danh-muc=Thông%20cáo%20báo%20chí"><i class="fas fa-bullhorn" aria-hidden="true"></i><span><strong>Thông cáo báo chí</strong><small>Thông tin chính thức từ công ty</small></span></a></li>
+            <li role="none"><a role="menuitem" href="tuyen-dung/"><i class="fas fa-user-plus" aria-hidden="true"></i><span><strong>Tuyển dụng</strong><small>Vị trí đang mở tại iViTech</small></span></a></li>
+            <li role="none"><a role="menuitem" href="du-an/"><i class="fas fa-briefcase" aria-hidden="true"></i><span><strong>Dự án tiêu biểu</strong><small>Kết quả triển khai thực tế</small></span></a></li>
+          </ul>
+        </li>
       </ul>
 
       <!-- Action Button -->
@@ -1465,7 +1473,7 @@
   <script src="js/videos-data.js"></script>
   <script src="js/simulator-data.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/noi-dung.js?v=1" defer></script>
+  <script src="js/noi-dung.js?v=2" defer></script>
 <!-- motion-kit body --><script src="assets/js/motion.js?v=20" defer></script><!-- /motion-kit -->
 </body>
 </html>

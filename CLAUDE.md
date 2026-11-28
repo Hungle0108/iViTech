@@ -67,7 +67,7 @@
 - CSS/JS riêng: `css/noi-dung.css` (tiền tố class `nd-`), `js/noi-dung.js` (lọc danh mục; đánh dấu tin hết hạn phía client vì site không build lại mỗi ngày).
 - `_layouts/default.html` dùng `<base href="/">` và có trong `TARGET_PAGES` của `build_partials.py`.
 - **Mọi trang trong `TARGET_PAGES` đều có front matter `---`** vì partial footer dùng Liquid (`{{ tt.hotline }}`…). Trang mới dùng partial cũng phải có front matter. Không viết `{{`/`{%` thô trong HTML/JS của các trang này.
-- Menu: "Tin tức", "Tuyển dụng" nằm ở topbar trên desktop. Trong `.nav-links` chúng có class `nav-item--mobile` nên chỉ hiện ở mobile (≤768px). Trang sản phẩm có `<style>` inline ghi đè `.nav-item`, nên rule CSS phải đủ cụ thể.
+- Menu: mục **"Tin tức ▾"** (thay chỗ nút "Hỏi đáp" cũ) là dropdown `.has-dropdown` / `.nav-dropdown` trong `partials/header.html`: Tất cả tin tức, Sự kiện, Thông cáo báo chí (link `tin-tuc/?danh-muc=…`), Tuyển dụng, Dự án tiêu biểu. JS mở/đóng ở cuối `js/main.js`; lọc theo `?danh-muc=` ở `js/noi-dung.js`. Danh mục cố định trên trang tin tức phải khớp `options` của trường `danh_muc` trong `admin/config.yml`. Trang sản phẩm có `<style>` inline ghi đè `.nav-item`, nên rule CSS phải đủ cụ thể.
 - Hướng dẫn cho người dùng: `HUONG-DAN-QUAN-TRI.md`.
 - Dải logo đối tác trên trang chủ: `_includes/dai-logo-doi-tac.html` (marquee, class `.u421`, giữ dòng license MIT ở đầu file). Dữ liệu từ `_data/doi_tac.yml`. Khi bật giảm chuyển động thì đứng yên, xếp giữa.
 

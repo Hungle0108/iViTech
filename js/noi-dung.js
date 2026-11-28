@@ -2,17 +2,37 @@
 (function () {
   'use strict';
 
-  // 1) Lọc tin theo danh mục
-  document.querySelectorAll('[data-nd-filter]').forEach(function (bar) {
-    var items = document.querySelectorAll(bar.getAttribute('data-nd-filter'));
-    bar.addEventListener('click', function (e) {
-      var btn = e.target.closest('.nd-chip');
-      if (!btn) return;
-      bar.querySelectorAll('.nd-chip').forEach(function (b) { b.classList.toggle('active', b === btn); });
-      var v = btn.getAttribute('data-value');
-      items.forEach(function (it) { it.hidden = !!v && it.getAttribute('data-danh-muc') !== v; });
+  // 1) Lọc tin theo danh mục: chip trên trang và link từ menu (/tin-tuc/?danh-muc=Sự kiện)
+  var grid = document.querySelector('[data-nd-news]');
+  if (grid) {
+    var cards = grid.querySelectorAll('.nd-card');
+    var empty = document.querySelector('[data-nd-news-empty]');
+    var title = document.querySelector('[data-nd-title]');
+    var defTitle = title ? title.textContent : '';
+    var emptyMsg = empty ? empty.querySelector('p').textContent : '';
+    var applyFilter = function (dm) {
+      var shown = 0;
+      cards.forEach(function (c) { var ok = !dm || c.getAttribute('data-danh-muc') === dm; c.hidden = !ok; if (ok) shown++; });
+      document.querySelectorAll('[data-nd-filter] .nd-chip[data-value]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-value') === (dm || '')); });
+      if (title) title.textContent = dm || defTitle;
+      if (empty) {
+        empty.hidden = shown > 0;
+        empty.querySelector('p').textContent = dm ? 'Chưa có bài nào trong mục “' + dm + '”.' : emptyMsg;
+      }
+    };
+    document.querySelectorAll('[data-nd-filter]').forEach(function (bar) {
+      bar.addEventListener('click', function (e) {
+        var chip = e.target.closest('.nd-chip[data-value]');
+        if (!chip) return;
+        e.preventDefault();
+        var dm = chip.getAttribute('data-value');
+        applyFilter(dm);
+        history.replaceState(null, '', dm ? '?danh-muc=' + encodeURIComponent(dm) : location.pathname);
+      });
     });
-  });
+    var initial = new URLSearchParams(location.search).get('danh-muc');
+    if (initial) applyFilter(initial);
+  }
 
   // 2) Tự đánh dấu tin tuyển dụng đã hết hạn (site tĩnh không tự build lại mỗi ngày)
   var today = new Date();

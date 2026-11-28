@@ -968,3 +968,23 @@ function closeVideoModal() {
   }
 }
 
+
+
+// Menu thả xuống "Tin tức": bấm để mở/đóng (cảm ứng, bàn phím), Esc và bấm ra ngoài để đóng
+(function initNavDropdowns() {
+  document.querySelectorAll('.nav-item.has-dropdown').forEach(function (item) {
+    var btn = item.querySelector('.dd-toggle');
+    if (!btn) return;
+    function setOpen(open) { item.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.preventDefault(); setOpen(!item.classList.contains('is-open')); });
+    item.addEventListener('mouseleave', function () { if (window.matchMedia('(min-width: 769px)').matches) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && item.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!item.contains(e.target)) setOpen(false); });
+    // Đánh dấu trang hiện tại
+    var here = location.pathname + location.search;
+    item.querySelectorAll('a').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), document.baseURI);
+      if (decodeURIComponent(u.pathname + u.search) === decodeURIComponent(here)) a.setAttribute('aria-current', 'page');
+    });
+  });
+})();
