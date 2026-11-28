@@ -16,6 +16,10 @@ backend:
     uploadMedia: "CMS: tải lên “{{path}}”"
     deleteMedia: "CMS: xóa tệp “{{path}}”"
 
+# Chạy thử trên máy: mở http://localhost:.../admin/ và chạy "npx decap-server" trong thư mục repo.
+# Chỉ có tác dụng khi trang được mở từ localhost, không ảnh hưởng ivitech.vn.
+local_backend: true
+
 locale: vi
 site_url: https://ivitech.vn
 display_url: https://ivitech.vn
