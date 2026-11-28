@@ -1,5 +1,9 @@
 # CLAUDE.md — Bộ nhớ project iViTech Website
 
+## Quy tắc commit (yêu cầu của chủ repo)
+- Commit đứng tên tài khoản của chủ repo: `git config user.name "Hungle0108"` và `git config user.email "76689271+Hungle0108@users.noreply.github.com"`.
+- **Không** thêm dòng `Co-Authored-By: Claude…`, `Claude-Session:` hay bất kỳ ghi công Claude nào vào commit message hoặc mô tả PR.
+
 ## Tổng quan
 - Website landing page của **Công ty Cổ phần Công nghệ iViTech**, tên miền **ivitech.vn** (file `CNAME`), deploy bằng **GitHub Pages** (bản xem trước: `hungle0108.github.io/iViTech`).
 - Site tĩnh HTML + CSS + JS vanilla, **build bằng Jekyll 3.10 do GitHub Pages tự chạy** (từ nhánh `main`). Trang quản trị nội dung ở `/admin` dùng Decap CMS + DecapBridge (xem mục "Trang quản trị"). Đã gộp vào `main` ngày 28/11/2026. Toàn bộ nội dung bằng **tiếng Việt**, khi viết nội dung giữ đúng tiếng Việt có dấu, UTF-8.
