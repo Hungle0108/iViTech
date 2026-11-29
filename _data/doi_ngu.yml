@@ -1,17 +1,16 @@
 danh_sach:
-  - ten: Chủ tịch HĐQT
-    chuc_vu: Chiến lược & Định hướng sản phẩm
-    gioi_thieu: Hơn 15 năm kinh nghiệm trong quản trị chuyển đổi số và phát triển giải pháp công nghệ công vụ.
+  - ten: Lê Công Thành
+    chuc_vu: Chủ tịch HĐQT kiêm Tổng Giám đốc
     icon: fa-user-tie
-  - ten: Tổng Giám Đốc
-    chuc_vu: Điều hành & Phát triển thị trường
-    gioi_thieu: Kinh nghiệm sâu rộng trong quản trị vận hành, triển khai dự án khu vực công và doanh nghiệp lớn.
+  - ten: Nguyễn Tuấn Việt
+    chuc_vu: Phó Tổng Giám đốc
     icon: fa-user-shield
-  - ten: Giám Đốc Công Nghệ (CTO)
-    chuc_vu: Kiến trúc AI & Hệ thống dữ liệu
-    gioi_thieu: Chuyên gia nghiên cứu và ứng dụng mô hình ngôn ngữ lớn (LLM), thị giác máy tính và OCR tiếng Việt.
+  - ten: Lê Minh Nguyệt
+    chuc_vu: Giám đốc Vận hành
     icon: fa-user-cog
-  - ten: Giám Đốc Đào Tạo
-    chuc_vu: Chương trình iViVi & Phương pháp 20/80
-    gioi_thieu: Chuyên gia sư phạm công nghệ, cố vấn nhiều chương trình đổi mới giáo dục STEM và Robotics quốc gia.
-    icon: fa-user-graduate
+  - ten: Lê Đức Duy
+    chuc_vu: Giám đốc Kỹ thuật
+    icon: fa-user-cog
+  - ten: Nguyễn Văn Hòa
+    chuc_vu: Giám đốc Kinh doanh
+    icon: fa-user-tie

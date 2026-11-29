@@ -3217,3 +3217,7 @@ p {
 /* Nền mờ khối Liên hệ phải nằm trong section (thiếu position: relative làm lớp phủ tràn lên đầu trang) */
 .contact-section-v2 { position: relative; overflow: hidden; }
 .contact-section-v2 > .container { position: relative; z-index: 1; }
+/* Đội ngũ: số thẻ thay đổi theo dữ liệu (/admin) nên xếp linh hoạt, hàng lẻ căn giữa */
+.team-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.team-grid > .team-card { flex: 1 1 200px; max-width: 260px; }
+@media (max-width: 640px) { .team-grid > .team-card { flex-basis: 100%; max-width: 340px; } }

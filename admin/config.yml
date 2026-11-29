@@ -165,8 +165,8 @@ collections:
             widget: list
             summary: "{{fields.ten}} — {{fields.chuc_vu}}"
             fields:
-              - { label: Họ tên / Chức danh, name: ten, widget: string }
-              - { label: Phụ trách, name: chuc_vu, widget: string, required: false }
+              - { label: Họ và tên, name: ten, widget: string }
+              - { label: Chức danh, name: chuc_vu, widget: string, required: false }
               - { label: Giới thiệu ngắn, name: gioi_thieu, widget: text, required: false }
               - { label: Ảnh chân dung, name: anh, widget: image, required: false, hint: "Ảnh vuông. Để trống sẽ hiện biểu tượng." }
               - { label: Biểu tượng (khi chưa có ảnh), name: icon, widget: select, options: [fa-user-tie, fa-user-shield, fa-user-cog, fa-user-graduate, fa-user], default: fa-user, required: false }
