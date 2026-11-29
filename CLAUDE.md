@@ -56,7 +56,7 @@
 ## Trang quản trị (Decap CMS) — thêm 11/2026
 - Người dùng: nhân viên HR/Marketing, đăng nhập email/mật khẩu qua **DecapBridge** (`backend: git-gateway`). Mỗi lần đăng bài là một commit vào `main`, GitHub Pages build lại sau 1–2 phút. HR đăng thẳng, không có bước duyệt.
 - `admin/index.html` nạp `decap-cms@3.17.3` từ unpkg, giao diện tiếng Việt (`locale: vi`). `admin/config.yml` đã cấu hình DecapBridge kiểu **PKCE** (site id `a4cb83f1-6d12-49a4-915b-88f9ceea8c17`). DecapBridge bật *Hide commit author* nên commit từ admin đứng tên chủ token (Hungle0108). Có `local_backend: true` để chạy thử với `npx decap-server`.
-- Collections (định nghĩa trong `_config.yml`, file Markdown + front matter):
+- Collections (định nghĩa trong `_config.yml`, file `.html` có front matter):
   - `_tin_tuc/` → `/tin-tuc/<slug>/`, layout `bai-viet`. Trường: title, date, danh_muc, anh_bia, tom_tat, tac_gia (mặc định "iViTech"), published.
   - `_tuyen_dung/` → `/tuyen-dung/<slug>/`, layout `tuyen-dung` (có JSON-LD `JobPosting`). Trường: phong_ban, dia_diem, hinh_thuc, so_luong, muc_luong, han_nop, trang_thai (Đang tuyển/Đã đóng), email_nhan_cv. Ứng viên gửi CV qua email/Zalo, **không có form upload**.
   - `_du_an/` → `/du-an/<slug>/`, layout `du-an`. 3 case study cũ của trang chủ đã chuyển vào đây. `hien_trang_chu` + `thu_tu` quyết định 3 thẻ trên trang chủ.
@@ -68,6 +68,9 @@
 - `_layouts/default.html` dùng `<base href="/">` và có trong `TARGET_PAGES` của `build_partials.py`.
 - **Mọi trang trong `TARGET_PAGES` đều có front matter `---`** vì partial footer dùng Liquid (`{{ tt.hotline }}`…). Trang mới dùng partial cũng phải có front matter. Không viết `{{`/`{%` thô trong HTML/JS của các trang này.
 - Menu: mục **"Tin tức ▾"** (thay chỗ nút "Hỏi đáp" cũ) là dropdown `.has-dropdown` / `.nav-dropdown` trong `partials/header.html`: Tất cả tin tức, Sự kiện, Thông cáo báo chí (link `tin-tuc/?danh-muc=…`), Tuyển dụng, Dự án tiêu biểu. JS mở/đóng ở cuối `js/main.js`; lọc theo `?danh-muc=` ở `js/noi-dung.js`. Danh mục cố định trên trang tin tức phải khớp `options` của trường `danh_muc` trong `admin/config.yml`. Trang sản phẩm có `<style>` inline ghi đè `.nav-item`, nên rule CSS phải đủ cụ thể.
+- Nhãn "Đã công bố" của Decap chỉ nghĩa là đã lưu; hiện/ẩn trên web do trường `published` (ô "Hiển thị trên website"). Danh sách admin ghi `[ĐANG ẨN]` cho bài tắt ô này. Không tạo sẵn bài mẫu ẩn trong repo (từng gây nhầm).
+- **Trình soạn thảo văn bản**: ô Nội dung dùng widget tự viết `vanban` (`admin/soan-thao.js`, thư viện Jodit 4.20.1 từ unpkg, MIT). Nội dung lưu dạng **HTML**; ba collection dùng `extension: html` (file `_tin_tuc/*.html`…) để Jekyll không chạy Markdown. Widget tự vô hiệu hoá `{{`/`{%`, chuyển Markdown cũ sang HTML khi mở, nút ảnh mở thư viện tệp của Decap (`assets/uploads`). CSS hiển thị ở `.nd-prose` trong `css/noi-dung.css`. Bố cục kiểu Word (trang giấy, thứ tự nút như thẻ Home) và nút **Xem trước** (khung nổi `#vanban-preview`, dựng bài bằng CSS của site). Form soạn bài rộng toàn màn hình (`editor: { preview: false }`). Lưu ý kỹ thuật: Decap không vẽ lại widget tự viết khi `mediaPaths` đổi và có thể dựng lại widget sau khi chọn ảnh, nên widget phải tự hỏi lại (bật/tắt active style) và ảnh mới tải lên được hiện tạm bằng blob của file (`data-anh` giữ đường dẫn thật).
+- Thử admin không cần mạng thật: `npx decap-server` trong repo + mở `/admin/` qua localhost (`local_backend: true`).
 - Hướng dẫn cho người dùng: `HUONG-DAN-QUAN-TRI.md`.
 - Dải logo đối tác trên trang chủ: `_includes/dai-logo-doi-tac.html` (marquee, class `.u421`, giữ dòng license MIT ở đầu file). Dữ liệu từ `_data/doi_tac.yml`. Khi bật giảm chuyển động thì đứng yên, xếp giữa.
 

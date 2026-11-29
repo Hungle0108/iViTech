@@ -42,6 +42,16 @@ Vào **https://ivitech.vn/admin/** → *Đăng nhập* → nhập email và mậ
 3. Phần **Cách ứng tuyển** (gửi CV qua email, Zalo) được thêm tự động. Email nhận CV lấy từ *Thông tin chung → Email nhận CV*. Nếu một vị trí cần email riêng thì điền vào ô *Email nhận CV riêng*.
 4. Khi qua hạn nộp, tin tự hiện "Đã hết hạn" và bị ẩn khỏi trang chủ. Muốn đóng tin sớm thì đổi **Trạng thái** thành *Đã đóng*.
 
+### "Đã công bố" nghĩa là gì?
+Nhãn **Đã công bố** ở đầu trang soạn bài chỉ có nghĩa là bài **đã được lưu**. Bài có hiện trên website hay không là do ô **Hiển thị trên website** ở cuối form. Bài đang ẩn được ghi **[ĐANG ẨN]** trong danh sách.
+
+### Soạn nội dung
+Ô **Nội dung** là trình soạn thảo đầy đủ: kiểu đoạn/tiêu đề, cỡ chữ, in đậm, nghiêng, gạch chân, màu chữ và màu nền, căn lề, danh sách, liên kết, đường kẻ, bảng, ký tự đặc biệt, video YouTube (dán link), toàn màn hình và xem mã HTML.
+- **Chèn ảnh:** bấm nút hình ảnh trên thanh công cụ → tải ảnh lên hoặc chọn ảnh đã có → *Chọn*.
+- Dán từ Word: định dạng thừa được tự làm sạch, nên kiểm tra lại tiêu đề và bảng sau khi dán.
+- Vùng soạn hiển thị như một trang giấy, thanh công cụ xếp theo thứ tự quen thuộc của Word (phông chữ, cỡ chữ, B/I/U, màu, danh sách, căn lề, giãn dòng…).
+- **Xem trước:** bấm nút **Xem trước** (màu xanh đậm, cuối thanh công cụ) để xem bài sẽ hiển thị thế nào trên website, có chế độ Máy tính / Điện thoại. Bấm **Đóng** hoặc phím Esc để quay lại soạn.
+
 ### Ẩn hoặc xóa bài
 - Ẩn tạm: tắt **Hiển thị trên website** rồi Publish.
 - Xóa hẳn: mở bài → **Delete entry**.
@@ -55,5 +65,4 @@ Vào **https://ivitech.vn/admin/** → *Đăng nhập* → nhập email và mậ
 
 ### Lưu ý
 - Chỉ dùng ảnh có bản quyền hoặc ảnh của công ty.
-- Bài mẫu "Bài mẫu…" và "Vị trí mẫu…" đang ẩn. Có thể dùng làm mẫu hoặc xóa đi.
 - Nếu bài không hiện sau 5 phút, báo người phụ trách kỹ thuật kiểm tra tab **Actions** của repo GitHub.
