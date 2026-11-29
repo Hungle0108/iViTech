@@ -95,6 +95,31 @@
     });
   }
 
+  // Nút "Xem trước" đặt trên thanh trên cùng của Decap, cạnh nút Công bố.
+  // Decap không có chỗ cắm nút riêng nên tự gắn vào và gắn lại nếu Decap vẽ lại thanh này.
+  var activeControl = null, topTimer = null;
+  function ensureTopButton() {
+    var bar = document.querySelector('[class*="ToolbarSubSectionFirst"]');
+    var btn = document.getElementById('vanban-top-preview');
+    if (!activeControl) { if (btn) btn.remove(); return; }
+    if (!bar || (btn && btn.parentNode === bar)) return;
+    if (btn) btn.remove();
+    btn = document.createElement('button');
+    btn.id = 'vanban-top-preview';
+    btn.type = 'button';
+    btn.title = 'Xem bài sẽ hiển thị thế nào trên website (chưa đăng)';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Xem trước</span>';
+    btn.addEventListener('click', function () {
+      if (activeControl && activeControl.editor) activeControl.openPreview(activeControl.editor.value);
+    });
+    bar.appendChild(btn);
+  }
+  function watchTopButton() {
+    ensureTopButton();
+    clearInterval(topTimer);
+    topTimer = setInterval(function () { ensureTopButton(); if (!activeControl) clearInterval(topTimer); }, 500);
+  }
+
   // ID của lần mở thư viện ảnh đang chờ. Để ở ngoài component vì Decap có thể dựng lại ô soạn thảo sau khi đóng thư viện.
   var pendingMediaID = null;
 
@@ -107,8 +132,7 @@
         i18n: { vi: VI },
         minHeight: 420,
         toolbarAdaptive: false,
-        toolbarSticky: true,
-        toolbarStickyOffset: 60,
+        toolbarSticky: false,   // chế độ dính của Jodit bị giật trong khung cuộn của Decap; dùng position: sticky bằng CSS
         showXPathInStatusbar: false,
         showCharsCounter: false,
         showWordsCounter: true,
@@ -130,10 +154,6 @@
               self.waitForMedia();
             }
           },
-          xemTruoc: {
-            name: 'xemTruoc', text: 'Xem trước', tooltip: 'Xem bài sẽ hiển thị thế nào trên website',
-            exec: function (ed) { self.openPreview(ed.value); }
-          },
           fontsize: { list: Jodit.atom(['12', '14', '16', '18', '20', '24', '28', '32', '40']) },
           font: { list: Jodit.atom({ '': 'Mặc định (theo website)', 'Arial, Helvetica, sans-serif': 'Arial', "'Times New Roman', Times, serif": 'Times New Roman', 'Tahoma, Geneva, sans-serif': 'Tahoma', 'Verdana, Geneva, sans-serif': 'Verdana', 'Georgia, serif': 'Georgia', "'Courier New', Courier, monospace": 'Courier New' }) }
         },
@@ -147,8 +167,7 @@
           'left', 'center', 'right', 'justify', 'lineHeight', '|',
           'paragraph', '|',
           'link', 'anhThuVien', 'table', 'video', 'symbols', 'hr', '|',
-          'find', 'fullsize', 'source', '|',
-          'xemTruoc'
+          'find', 'fullsize', 'source'
         ]
       });
       editor.value = this.last;
@@ -161,6 +180,8 @@
       });
       this.editor = editor;
       this.checkMedia();
+      activeControl = this;
+      watchTopButton();
       if (pendingMediaID) this.waitForMedia();
     },
 
@@ -259,6 +280,7 @@
     },
 
     componentWillUnmount: function () {
+      if (activeControl === this) { activeControl = null; ensureTopButton(); }
       clearInterval(this.mediaTimer);
       if (this.editor) { this.editor.destruct(); this.editor = null; }
     },

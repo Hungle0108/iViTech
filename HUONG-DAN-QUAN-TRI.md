@@ -50,7 +50,7 @@ Nhãn **Đã công bố** ở đầu trang soạn bài chỉ có nghĩa là bài
 - **Chèn ảnh:** bấm nút hình ảnh trên thanh công cụ → tải ảnh lên hoặc chọn ảnh đã có → *Chọn*.
 - Dán từ Word: định dạng thừa được tự làm sạch, nên kiểm tra lại tiêu đề và bảng sau khi dán.
 - Vùng soạn hiển thị như một trang giấy, thanh công cụ xếp theo thứ tự quen thuộc của Word (phông chữ, cỡ chữ, B/I/U, màu, danh sách, căn lề, giãn dòng…).
-- **Xem trước:** bấm nút **Xem trước** (màu xanh đậm, cuối thanh công cụ) để xem bài sẽ hiển thị thế nào trên website, có chế độ Máy tính / Điện thoại. Bấm **Đóng** hoặc phím Esc để quay lại soạn.
+- **Xem trước:** bấm nút **Xem trước** (màu xanh đậm, trên thanh trên cùng, cạnh nút Công bố) để xem bài sẽ hiển thị thế nào trên website, có chế độ Máy tính / Điện thoại. Bấm **Đóng** hoặc phím Esc để quay lại soạn.
 
 ### Ẩn hoặc xóa bài
 - Ẩn tạm: tắt **Hiển thị trên website** rồi Publish.
