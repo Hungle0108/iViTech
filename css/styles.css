@@ -391,9 +391,13 @@ button.mega-toggle-btn:focus-visible,
   font-weight: 700;
 }
 .mega-sub-item a[aria-current="page"] {
-  background-color: var(--blue-tint);
+  background-color: #dbeafe;
   border-left: 3px solid var(--primary-blue);
   font-weight: 700;
+}
+.mega-sub-item a[aria-current="page"] .mega-item-name,
+.mega-sub-item a[aria-current="page"] .mega-item-desc {
+  color: var(--primary-navy);
 }
 
 .mega-grid-4 {
@@ -469,7 +473,7 @@ button.mega-toggle-btn:focus-visible,
 
 .mega-item-desc {
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: var(--text-body);
   line-height: 1.35;
   margin-top: 2px;
 }
