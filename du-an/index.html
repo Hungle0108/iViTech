@@ -41,7 +41,7 @@ mo_ta: Các dự án chuyển đổi số tiêu biểu iViTech đã triển khai
           <div class="da-row-actions">
             {% if d.video_mp4 or d.video_youtube %}<span class="da-row-tag"><i class="fas fa-circle-play" aria-hidden="true"></i> Có video thực tế</span>{% endif %}
             {%- if d.link_bai_viet %}
-            <a href="{{ d.link_bai_viet }}" class="nd-link-more" data-cta="case-read">{{ d.link_bai_viet_nhan | default: 'Xem bài viết đầy đủ' }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="{{ d.link_bai_viet }}" class="nd-link-more" data-cta="case-read">{{ d.link_bai_viet_nhan | default: 'Xem bài viết đầy đủ' | replace: '→', '' | strip }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             {%- elsif d.content != "" %}
             <a href="{{ d.url }}" class="nd-link-more" data-cta="case-detail">Xem chi tiết dự án <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             {%- endif %}
