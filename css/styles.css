@@ -2126,9 +2126,10 @@ p {
 
 /* ===================== TEAM SECTION ===================== */
 .team-section {
-  padding: 72px 0;
+  padding: 72px clamp(16px, 4vw, 48px);
   background: #ffffff;
   border-top: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
 }
 
 .team-grid {
