@@ -11,10 +11,45 @@ mo_ta: Các dự án chuyển đổi số tiêu biểu iViTech đã triển khai
     <p class="nd-hero-desc">Giá trị thực tế iViTech mang lại cho cơ quan, doanh nghiệp và nhà trường.</p>
   </div>
 </header>
-<section class="nd-section case-studies-section" style="padding-top:0;">
+<section class="nd-section" style="padding-top:40px;">
   <div class="container">
-    <div class="case-grid">
-      {% for d in ds %}{% include the-du-an.html item=d %}{% endfor %}
+    <div class="da-rows">
+      {%- for d in ds %}
+      <article class="da-row">
+        {%- if d.anh %}
+        <figure class="da-row-media">{% include anh.html src=d.anh alt=d.anh_alt sizes="(min-width: 900px) 400px, 100vw" %}{% if d.anh_minh_hoa %}<span class="media__tag">Ảnh minh họa</span>{% endif %}</figure>
+        {%- endif %}
+        <div class="da-row-body">
+          {% if d.linh_vuc %}<span class="case-sector-badge">{{ d.linh_vuc }}</span>{% endif %}
+          <h3 class="case-title">{{ d.title }}</h3>
+          <div class="da-row-cols">
+            {% if d.boi_canh %}<div><div class="case-block-label">Bối cảnh:</div><p>{{ d.boi_canh }}</p></div>{% endif %}
+            {% if d.giai_phap %}<div><div class="case-block-label">Giải pháp iViTech:</div><p>{{ d.giai_phap }}</p></div>{% endif %}
+          </div>
+          {% if d.ket_qua %}<div class="case-result-badge">
+            <strong><i class="fas fa-chart-line"></i> Kết quả bước đầu:</strong>
+            <span>{{ d.ket_qua }}</span>
+          </div>{% endif %}
+          {%- if d.trich_dan %}
+          <div class="case-quote" style="margin-top:16px;">
+            <span class="case-quote-tag" style="display:block;font-size:0.75rem;font-weight:700;color:var(--primary-blue);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em;">Phản hồi từ dự án:</span>
+            {{ d.trich_dan }}
+            {% if d.nguoi_trich_dan %}<span class="case-author">— {{ d.nguoi_trich_dan }}</span>{% endif %}
+          </div>
+          {%- endif %}
+          {%- if d.video_mp4 or d.video_youtube or d.link_bai_viet or d.content != "" %}
+          <div class="da-row-actions">
+            {% if d.video_mp4 or d.video_youtube %}<span class="da-row-tag"><i class="fas fa-circle-play" aria-hidden="true"></i> Có video thực tế</span>{% endif %}
+            {%- if d.link_bai_viet %}
+            <a href="{{ d.link_bai_viet }}" class="nd-link-more" data-cta="case-read">{{ d.link_bai_viet_nhan | default: 'Xem bài viết đầy đủ' }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            {%- elsif d.content != "" %}
+            <a href="{{ d.url }}" class="nd-link-more" data-cta="case-detail">Xem chi tiết dự án <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            {%- endif %}
+          </div>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
     </div>
   </div>
 </section>

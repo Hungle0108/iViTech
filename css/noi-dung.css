@@ -149,3 +149,33 @@ a.nd-chip { display: inline-flex; align-items: center; gap: 6px; text-decoration
 .nd-prose h1 { font-size: 1.7rem; font-weight: 800; color: var(--primary-navy); margin: 32px 0 14px; line-height: 1.3; }
 .nd-prose h4 { font-size: 1.02rem; font-weight: 700; color: var(--primary-navy); margin: 20px 0 8px; }
 .nd-prose sub, .nd-prose sup { font-size: 0.75em; }
+
+/* Trang /du-an/: mỗi dự án một hàng ngang (ảnh trái, nội dung phải) để hiện nhiều thông tin hơn */
+.da-rows { display: flex; flex-direction: column; gap: 24px; }
+.da-row {
+  display: grid; grid-template-columns: 400px 1fr;
+  background: var(--card-bg); border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition);
+}
+.da-row:hover { box-shadow: var(--shadow-lg); border-color: #bfdbfe; }
+.da-row-media { position: relative; margin: 0; min-height: 100%; }
+.da-row-media .media__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.da-row-body { padding: 28px 32px; }
+.da-row-body .case-title { margin: 10px 0 18px; }
+.da-row-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
+.da-row-cols .case-block-label { margin-top: 0; }
+.da-row-cols p { margin: 0; }
+.da-row .case-result-badge { margin-top: 16px; }
+.da-row .case-quote { border-top: 1px solid var(--border-light); padding-top: 16px; }
+.da-row-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 18px; }
+.da-row-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: var(--brand-green-dk, #15803d); background: var(--brand-green-bg); border: 1px solid var(--brand-green-border); border-radius: var(--radius-full); padding: 4px 12px; }
+.da-row-tag i { color: var(--primary-blue); }
+.da-row-actions .nd-link-more { margin-top: 0; }
+@media (max-width: 900px) {
+  .da-row { grid-template-columns: 1fr; }
+  .da-row-media { aspect-ratio: 16 / 9; min-height: 0; }
+  .da-row-cols { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 480px) {
+  .da-row-body { padding: 22px 20px; }
+}
